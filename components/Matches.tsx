@@ -2,8 +2,19 @@ import { TeamBadge } from "./TeamBadge";
 import { useEffect, useState } from "react";
 import { ArrowLeft, CalendarDays, ChevronRight, Star } from "lucide-react";
 import { sampleFixtures } from "../adapters/fixtures";
+import {
+  fetchMatchday,
+  saveMatchday,
+  savedMatchday,
+} from "../adapters/live-fixtures";
 import type { Repository } from "../application/repository";
 import { browse, stats, type Filter } from "../domain/catalog";
+import {
+  isProvisional,
+  isStale,
+  type Fixture,
+  type Matchday,
+} from "../domain/fixtures";
 import { calendarDay, startOfWeek } from "../domain/week";
 import { CardInfo, Empty, QuantityTabs, type ScreenProps } from "./shared";
 
@@ -19,6 +30,71 @@ const time = new Intl.DateTimeFormat("es-ES", {
   hour: "2-digit",
   minute: "2-digit",
 });
+const updated = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+function when(kickoff: string | null, provisional = false) {
+  if (!kickoff) return "Fecha por confirmar";
+  const date = new Date(kickoff);
+  return (
+    day.format(date) +
+    " · " +
+    (provisional ? "horario por confirmar" : time.format(date))
+  );
+}
+
+function useMatchday(enabled: boolean) {
+  const [matchday, setMatchday] = useState<Matchday | undefined>(() =>
+    enabled ? savedMatchday() : undefined,
+  );
+  const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(enabled);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    let running = false;
+    async function refresh() {
+      if (running || document.visibilityState === "hidden") return;
+      if (!isStale(savedMatchday(), Date.now())) {
+        setLoading(false);
+        return;
+      }
+      running = true;
+      setLoading(true);
+      try {
+        const latest = await fetchMatchday();
+        saveMatchday(latest);
+        if (active) {
+          setMatchday(latest);
+          setFailed(false);
+        }
+      } catch {
+        if (active) setFailed(true);
+      } finally {
+        running = false;
+        if (active) setLoading(false);
+      }
+    }
+    void refresh();
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("online", refresh);
+    return () => {
+      active = false;
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("online", refresh);
+    };
+  }, [enabled, attempt]);
+  return {
+    matchday,
+    failed,
+    loading,
+    retry: () => setAttempt((n) => n + 1),
+  };
+}
 
 function useMonday() {
   const [monday, setMonday] = useState(() => startOfWeek(new Date()));
@@ -52,7 +128,17 @@ export function Matches({
 }: ScreenProps & { favorites: Repository["favorites"] }) {
   const { catalog, profile } = scope;
   const monday = useMonday();
-  const matches = sampleFixtures(catalog, monday);
+  const live = !catalog.sample;
+  const { matchday, failed, loading, retry } = useMatchday(live);
+  const matches: Fixture[] = live
+    ? (matchday?.fixtures ?? [])
+    : sampleFixtures(catalog, monday).map(({ home, away, kickoff }) => ({
+        id: home + away,
+        home,
+        away,
+        kickoff: kickoff.toISOString(),
+      }));
+  const provisional = live && isProvisional(matches);
   const [pinned, setPinned] = useState<string[]>([]);
   const [pending, setPending] = useState(true);
   const [error, setError] = useState("");
@@ -158,7 +244,11 @@ export function Matches({
         {error && <p role="alert">{error}</p>}
         {squad.length === 0 ? (
           <p className="empty">
-            Todavía no hay cromos de este equipo en la muestra.
+            {catalog.sample
+              ? "Todavía no hay cromos de este equipo en la muestra."
+              : "Este equipo no tiene cromos en la colección " +
+                catalog.edition +
+                "."}
           </p>
         ) : (
           <>
@@ -195,22 +285,52 @@ export function Matches({
           <CalendarDays size={26} />
         </div>
         <p>
-          Esta semana · {shortDate.format(monday)} –{" "}
-          {shortDate.format(calendarDay(monday, 6))}
+          {live
+            ? matchday?.round
+              ? "LaLiga · Jornada " + matchday.round
+              : "LaLiga · Próxima jornada"
+            : "Esta semana · " +
+              shortDate.format(monday) +
+              " – " +
+              shortDate.format(calendarDay(monday, 6))}
         </p>
       </div>
-      <p className="sample-note">Partidos ficticios para probar la app.</p>
+      {!live && (
+        <p className="sample-note">Partidos ficticios para probar la app.</p>
+      )}
+      {live && failed && (
+        <div className="sample-note" role="status">
+          {matchday
+            ? "No se ha podido actualizar. Estos son los últimos datos guardados."
+            : "No se han podido cargar los partidos. Comprueba la conexión."}
+          <button disabled={loading} onClick={retry}>
+            Reintentar
+          </button>
+        </div>
+      )}
       <section className="pinned">
         <h2>Mis favoritos</h2>
         {pinned.length ? (
           <div className="shortcuts">
-            {pinned.map((name) => (
-              <button key={name} onClick={() => openTeam(name)}>
-                <TeamBadge team={name} />
-                <Star size={16} fill="currentColor" />
-                {name}
-              </button>
-            ))}
+            {pinned.map((name) => {
+              const match = live
+                ? matches.find((m) => m.home === name || m.away === name)
+                : undefined;
+              return (
+                <button key={name} onClick={() => openTeam(name)}>
+                  <TeamBadge team={name} />
+                  <Star size={16} fill="currentColor" />
+                  {match ? (
+                    <span className="next-match">
+                      {match.home} – {match.away}
+                      <small>{when(match.kickoff, provisional)}</small>
+                    </span>
+                  ) : (
+                    name
+                  )}
+                </button>
+              );
+            })}
           </div>
         ) : (
           <p className="hint">
@@ -222,17 +342,29 @@ export function Matches({
       <section className="schedule">
         <h2>Todos los partidos</h2>
         <p className="hint">Toca un equipo para ver sus cromos.</p>
-        {matches.map(({ kickoff, home, away }) => (
-          <article key={home + away} className="fixture">
-            <time dateTime={kickoff.toISOString()}>
-              {day.format(kickoff)} · {time.format(kickoff)}
+        {matches.map(({ id, kickoff, home, away }) => (
+          <article key={id} className="fixture">
+            <time dateTime={kickoff ?? undefined}>
+              {when(kickoff, provisional)}
             </time>
             {club(home)}
             {club(away)}
           </article>
         ))}
-        {!matches.length && (
-          <p className="empty">Esta semana no hay partidos en la muestra.</p>
+        {!matches.length && !failed && (
+          <p className="empty">
+            {!live
+              ? "Esta semana no hay partidos en la muestra."
+              : loading
+                ? "Buscando la próxima jornada…"
+                : "Ahora mismo no hay próxima jornada."}
+          </p>
+        )}
+        {live && matchday && (
+          <p className="hint">
+            Actualizado el {updated.format(matchday.updatedAt)}. Los horarios
+            pueden cambiar. Datos de TheSportsDB.
+          </p>
         )}
       </section>
     </section>

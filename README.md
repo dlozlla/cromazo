@@ -1,6 +1,6 @@
 # Cromazo
 
-A mobile-first Spanish demo for managing physical football trading cards. It has the [Spanish LaLiga 2025–26 catalog](docs/CATALOG.md), local collector profiles, pack entry and two-sided trades. The UI has no sign-in, external API or paid service dependency.
+A mobile-first Spanish demo for managing physical football trading cards. It has the [Spanish LaLiga 2025–26 catalog](docs/CATALOG.md), local collector profiles, pack entry and two-sided trades. There is no sign-in or paid service. Only the real fixtures need an internet connection.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ For the following regression exercises, choose **Mis colecciones → Muestra · 
 2. In **Mi colección**, tap **Equipos**, type `alaves` and choose **D. Alavés**. Compare **Me faltan** (7 BIS), **Tengo** (7 shows **Tengo una**, 479 shows **1 repe**) and **Repes** (479 only). Clear the team with ×. Use **+** and **−** on a card to adjust its quantity. **Deshacer** reverses the last edit.
 3. In **Abrir sobre**, enter `474, 473, 474` in a fresh Azul album. Check Nuevo, Repe, Repe, save and reload. The two players now have two copies each. Reopen the pack screen to undo the batch.
 4. In **Cambiar**, give one 479 with **Doy**. Tap **Revisar** and **Seguir cambiando**. Add 477 with **Recibo**. Review again, adjust quantities or remove cards. **Confirmar cambio** saves both sides together. **Cancelar** empties the basket. Only the album screen can correct a last copy down to zero.
-5. In **Partidos**, star **D. Alavés** and **Real Madrid**. Both appear above the complete sample list. Tap a team or shortcut to check its cards. Stars persist per profile and collection. The three fixtures are fictional and rotate every Monday using the device clock. No live schedule is connected.
+5. In **Partidos**, star **D. Alavés** and **Real Madrid**. Both appear above the complete sample list. Tap a team or shortcut to check its cards. Stars persist per profile and collection. In the test collections the three fixtures are fictional and rotate every Monday. The real album loads the next LaLiga matchday from TheSportsDB and keeps the last copy offline.
 
 ### Register several packs together
 
@@ -44,11 +44,15 @@ Open **Abrir sobre → Cuadrícula**. Tap each card number once per copy in its 
 
 ### Start with an existing album
 
-In a fresh **Verde** profile open **Añadir mi colección**. Mark 7 and 7 BIS under **D. Alavés**. Open **Mis repes**, tap 7 and type 4. **Revisar colección** should show two album slots, four extras and six cards. Return to edit, cancel or **Guardar colección**. Choose **Deshacer alta de colección** and then **Sí, deshacer** to revert the batch. **Cancelar** closes the confirmation. Existing slots are locked and their extra counts are prefilled. Enter the full number of extras, excluding the album copy.
+In a fresh **Verde** profile open **Añadir mi colección**. Mark 7 and 7 BIS under **D. Alavés**. Open **Mis repes**, tap 7 and type 4. **Revisar colección** should show two album slots, four extras and six cards. Return to edit, cancel or **Guardar colección**. Choose **Más opciones → Deshacer alta de colección** and then **Sí, deshacer** to revert the batch. **Cancelar** closes the confirmation. Existing slots are locked and their extra counts are prefilled. Enter the full number of extras, excluding the album copy.
 
 ### Back up a collection
 
-Open **Mi colección → Copia de seguridad**. Use **Guardar archivo** or **Copiar texto**. To restore, choose the same collection and the profile to fill, pick the file or paste the text, review the totals and tap **Sustituir mi álbum**. This replaces the album and never adds to it. **Deshacer copia recuperada** reverses it. Export before changing the phone address, browser or device, because each keeps separate data.
+Open **Mi colección → Más opciones → Copia de seguridad**. Use **Guardar archivo** or **Copiar texto**. To restore, choose the same collection and the profile to fill, pick the file or paste the text, review the totals and tap **Sustituir mi álbum**. This replaces the album and never adds to it. **Más opciones → Deshacer copia recuperada** reverses it. Export before changing the phone address, browser or device, because each keeps separate data.
+
+### Patio mode and gifts
+
+Open **Cambiar → Modo patio**. Type each number a friend reads aloud and tap **Siguiente**. A missing card turns the screen green and joins **Me sirven**. **Pasar a Recibo** moves the list to the trade. For a gift, leave one side of the trade empty and choose **Es un regalo**.
 
 ## Verify
 
@@ -68,6 +72,6 @@ The two Playwright suites use a production build and start a temporary server on
 ## Limits
 
 - Counts and undo records are local to the current browser origin, profile and collection. Clearing site data loses the album unless you exported a backup. There is no authentication, cloud backup, cross-device sync or privacy barrier between local profiles.
-- The real album covers the initial and Plus sets and optional stadiums. Other promotions and card images are excluded. The real album has ten fictional fixtures each week. The two test collections keep their own data.
+- The real album covers the initial and Plus sets and optional stadiums. Other promotions and card images are excluded. The two test collections keep their own data.
 - Setup, pack and trade drafts survive visits to other sections. Switching profile or collection, or reloading the page, clears all three. Undo is limited to the last operation of each kind per album and rejects conflicting changes. Review receipts retain snapshots in this small demo.
 - Screen designs and labels are provisional. Automatic matching against a friend's list is a proposal. See the [product brief](docs/PRODUCT.md) and [roadmap](docs/ROADMAP.md).

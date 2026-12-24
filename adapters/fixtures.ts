@@ -1,32 +1,13 @@
 import { calendarDay } from "../domain/week";
 import { matchingTeams, type Catalog } from "../domain/catalog";
 
-// Fictional opponents and times for the offline UI trial. No season data.
+// Fictional opponents and times for the two test collections only.
 export function sampleFixtures(catalog: Catalog, monday: Date) {
   const teams = matchingTeams(catalog.cards, "");
   const week = Math.floor(
     Date.UTC(monday.getFullYear(), monday.getMonth(), monday.getDate()) /
       604800000,
   );
-  if (teams.length >= 6 && teams.length % 2 === 0) {
-    // Pair each club once. Rotate the away side for the next demo week.
-    const half = teams.length / 2;
-    return teams.slice(0, half).map((home, index) => {
-      const kickoff = calendarDay(
-        monday,
-        index === 0 ? 4 : index <= half / 2 ? 5 : 6,
-      );
-      kickoff.setHours(
-        index === 0 ? 20 : 12 + 2 * ((index - 1) % (half / 2)),
-        0,
-      );
-      return {
-        home,
-        away: teams[half + ((((week + index) % half) + half) % half)],
-        kickoff,
-      };
-    });
-  }
   const guests =
     catalog.id === "liga"
       ? ["Valencia CF", "Sevilla FC", "FC Barcelona", "Athletic Club"]

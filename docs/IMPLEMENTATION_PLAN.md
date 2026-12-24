@@ -1,6 +1,6 @@
 # Current work plan
 
-## Phase 5 catalog validation
+## Technical basis
 
 The [foundation](ARCHITECTURE.md#phase-2-foundation), [repository contract](ARCHITECTURE.md#local-repository-contract) and [isolation example](ARCHITECTURE.md#isolation-example) define the technical plan. The Technical Architect approved [IndexedDB](DECISIONS.md#p1-local-persistence). The [local prototype](../README.md) includes number lookup, profiles, album, packs and manual trades. See [progress](PROGRESS.md) for what has actually run.
 
@@ -32,19 +32,43 @@ Use this matrix to track coverage against the [product scenarios](PRODUCT.md#acc
 | AC20 | Reconcile [the source counts](CATALOG.md), validate every code and reject duplicates, gaps and malformed rows. Check 569, 570 and undo. | Try 122 and 122 BIS, check optional 1 BIS, inspect the progress strip and review a pack with 522. |
 | AC21 | Validate stable identities, isolate the sample and test the provisional v1 goal upgrade. | Save 7 BIS, reload, switch to the seven-card sample and return to check both counts. |
 | AC22 | Round-trip a full album, reject malformed or foreign backups, replace without adding and undo. | Download a file, reject a bad one, cancel, restore from text into another profile, reload and undo. |
+| AC23 | List a missing card once, skip owned cards, wait for a variant and report unknown numbers. | Check the green screen, vibration call, focus, variant choice, navigation and handover to the trade. |
+| AC24 | Accept one empty side, refuse the last copy and two empty sides. | Cancel and confirm a received gift. Give a spare and undo. |
 
 Also inject an aborted write and a failed upgrade. Verify recovery without data loss. Race two tabs on the same revision and verify no silent overwrite. Test identical retries and conflicting payloads for one ID. Exercise both commas and newlines and a stale undo. Run the [mobile checks](DESIGN.md#interaction-checks) at 375 px and 390 × 844. Verify the software keyboard and screen reader manually on a device.
 
 ## Next work
 
-Follow [D27 and D28](DECISIONS.md#backup-and-early-release). Backup is implemented. In order:
+Status on 2026-12-24. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
 
-1. Make the first commit once the supervising adult authorizes it.
-2. Try export and import on the iPhone, including a restore after changing origin.
-3. Remember the last profile. A reload currently returns to **Azul** (`components/Cromazo.tsx`), so edits can land in the wrong album. Give profiles a stable ID separate from the name.
-4. Keep pack and trade drafts across a reload.
-5. Prepare the release without accounts. A trial build with `output: "export"` in `next.config.ts` succeeded on 2026-12-23. It is not enabled in the project.
-6. Lower priority. Prune operation receipts, which hold a full album copy per edit (about 10 KB for a nearly full album). The UI creates a new operation ID per attempt, so it never reuses them. Move series and transfer rules from `adapters/laliga.ts` into the catalog data.
+### Before the release
+
+- [x] **Second local commit** (2026-12-24). Later commits also need approval. See [repository setup](PROGRESS.md#repository-setup) for the author.
+- [ ] **iPhone check** (team). Patio mode, gifts, fixtures, the software keyboard, the last profile after closing the app, and a full export and import.
+- [ ] **Physical catalog check** (team). Compare at least two teams with real cards, including variants. See [Next trial](#next-trial).
+- [ ] **Keep drafts across a reload** (assistant). Persist the pack, trade basket and patio list per profile and collection. Today they live in React state in `components/Cromazo.tsx`. Discard entries whose cards or spare copies no longer exist.
+- [ ] **Profile management** (creator decides, assistant builds). Add, rename and delete. IDs are ready, but names are fixed in `adapters/catalogs.ts`. Ask for aliases, never real names, and confirm before deleting an album.
+- [ ] **TheSportsDB terms** (supervising adult). If they do not allow the release, replace `adapters/live-fixtures.ts` or hide the section.
+
+### Release
+
+- [ ] **GitHub and Vercel accounts** (supervising adult), then the first push and a green `ci`. The Linux workflow has never run.
+- [ ] **Static build.** Set `output: "export"` in `next.config.ts`. A trial build succeeded on 2026-12-23. `npm start` and the Playwright server use `next start`, so they will need a static server. Add the security headers now used by `scripts/iphone.mjs`, including `connect-src`.
+- [ ] **Release approval**, then move the family collection with a backup. The public address is a new origin and starts empty.
+- [ ] **Offline use and installation** (phase 9). Needed where the playground has no connection.
+
+### Trial with friends
+
+- [ ] Watch two or three friends use it. Record what they use and where they hesitate.
+- [ ] Find out which collection they have. Another edition needs its own reviewed catalog.
+- [ ] Decide whether accounts and cloud storage are worthwhile ([P4](DECISIONS.md#p4-accounts-if-the-trial-justifies-them)).
+
+### Later
+
+- [ ] QR comparison, list sharing and card values. See the [proposed features](PRODUCT.md#proposed-next-features).
+- [ ] Prune operation receipts. Each edit stores a full album copy (about 10 KB for a nearly full album). The UI creates a new operation ID per attempt, so it never reuses them.
+- [ ] Move series and transfer rules from `adapters/laliga.ts` into the catalog data, so new collections need less code.
+- [ ] Reconsider the custom Tailwind step in `scripts/styles.mjs`. Few utilities are used.
 
 ## Next trial
 

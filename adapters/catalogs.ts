@@ -64,4 +64,12 @@ export const catalogs = [
   ]),
   laLiga,
 ];
-export const profiles = ["Azul", "Verde"];
+// IDs are storage keys and must never change. Names are only for display.
+// The first IDs match the original names, so existing albums keep working.
+export const profiles = [
+  { id: "Azul", name: "Azul" },
+  { id: "Verde", name: "Verde" },
+];
+export function profileName(id: string) {
+  return profiles.find((p) => p.id === id)?.name ?? id;
+}

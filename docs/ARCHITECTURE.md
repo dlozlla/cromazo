@@ -46,9 +46,21 @@ Setup and the pack grid share catalog-order team grouping. The pack team filter 
 
 ## Weekly schedule trial
 
-The local fixture adapter builds fictional pairings for the current Monday. Use device-local calendar dates and refresh at the next Monday boundary, on page restore and on visibility changes. The sample matches by team label. Real data will require a reviewed mapping to catalog teams across seasons. No remote schedule is configured.
+This applies only to the two test collections. The local fixture adapter builds fictional pairings for the current Monday. Use device-local calendar dates and refresh at the next Monday boundary, on page restore and on visibility changes. The sample matches by team label.
 
 The IndexedDB adapter stores a favorite list under the separate three-part key `[profile, catalogId, "favorite-teams-v1"]` in the existing albums store. Update membership in a read/write transaction. Inventory keys have two parts. Stars leave inventory revisions, undo history and draft reviews untouched.
+
+## Live fixtures
+
+`adapters/live-fixtures.ts` asks TheSportsDB for the next LaLiga match, then for that match's whole round. If the next match is a leftover from an older round, it searches for the regular round and keeps the leftover in the list. It validates every field, reads kickoffs as UTC and maps provider names to catalog teams. Clubs without cards keep their name and show an explanation.
+
+The last good matchday is stored in `localStorage` under `cromazo.matchday-v1`, shared by all profiles. `domain/fixtures.ts` refreshes it after four hours, or after 15 minutes once the last match has ended. The check runs on opening **Partidos**, on returning to the app and on reconnecting. A failure shows the saved data with a notice, never fictional fixtures. When a whole round shares one kickoff, the time is shown as unconfirmed.
+
+Requests carry no profile or collection data, but the service sees the device IP address. The phone server allows this host in `connect-src`. Keep the same restriction in the public release.
+
+## Patio mode
+
+`domain/patio.ts` holds a draft with the last answer and the IDs of missing cards heard so far. It never writes to the album. The draft lives in the session beside the trade basket, so it survives navigation and is lost on reload. Passing the list to the trade adds one received copy per card through the usual basket rules. `components/Patio.tsx` calls `navigator.vibrate` only if available.
 
 ## Local repository contract
 
@@ -65,6 +77,10 @@ The [approved local adapter](DECISIONS.md#p1-local-persistence) uses IndexedDB. 
 Start one IndexedDB read/write transaction covering the albums and operations stores. Check the scoped operation ID first. Return the original receipt for the same payload and reject reuse with different content. For a new operation, recheck revision and catalog, apply the pure rules to current quantities, then commit changes, undo data, receipt and revision together. Acknowledge success on transaction completion. Keep all user interaction outside the transaction. On conflict, refresh and repeat the review. On failure, retain the previous state and offer retry. Never reset data silently on a failed storage upgrade.
 
 Keep schema upgrades separate from catalog revisions. A catalog change that keeps the same IDs can reorder cards or change labels without rewriting quantities or undo targets. Preserve the selected goal and flag unmapped IDs for review.
+
+### Profile identity
+
+A profile has a permanent `id`, used in IndexedDB keys, and a display `name` (`adapters/catalogs.ts`). The first IDs remain `Azul` and `Verde` so existing albums need no migration. Never change an ID to rename a profile. `localStorage` key `cromazo.profile` holds the last chosen ID. It is read once per page load so other open tabs keep their profile. Unknown IDs fall back to the first profile.
 
 ### Backup format
 

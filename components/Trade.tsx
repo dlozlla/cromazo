@@ -1,4 +1,4 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import {
   ArrowDownUp,
   ArrowLeft,
@@ -9,6 +9,9 @@ import {
   ArrowLeftRight,
   Check,
   SlidersHorizontal,
+  Gift,
+  Megaphone,
+  ChevronRight,
 } from "lucide-react";
 import { browse, extras, type Filter } from "../domain/catalog";
 import {
@@ -27,11 +30,15 @@ import {
   type Basket,
   type Side,
 } from "../domain/trade";
+import type { Patio } from "../domain/patio";
+import { PatioMode } from "./Patio";
 
 export function Trade(
   props: ScreenProps & {
     basket: Basket;
     setBasket: Dispatch<SetStateAction<Basket>>;
+    patio: Patio;
+    setPatio: Dispatch<SetStateAction<Patio>>;
   },
 ) {
   const {
@@ -64,7 +71,11 @@ export function Trade(
   const invalid = Object.keys(give).some(
     (id) => give[id] > extras(counts[id] ?? 0),
   );
-  const ready = outgoing > 0 && incoming > 0 && !invalid;
+  const ready = outgoing + incoming > 0 && !invalid;
+  const gift = ready && (!outgoing || !incoming);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const cancelGift = useRef<HTMLButtonElement>(null);
+  const cromos = (n: number) => n + (n === 1 ? " cromo" : " cromos");
   function showCart(open: boolean) {
     setReview(open);
     window.scrollTo(0, 0);
@@ -77,8 +88,16 @@ export function Trade(
     setBasket((previous) => adjust(previous, side, id, delta, counts[id] ?? 0));
   }
   async function confirm() {
-    if (await save({ kind: "trade", give, take }, "¡Cambio guardado!")) reset();
+    if (
+      await save(
+        { kind: "trade", give, take },
+        gift ? "¡Regalo guardado!" : "¡Cambio guardado!",
+      )
+    )
+      reset();
   }
+  if (props.patio.open && !review)
+    return <PatioMode {...props} review={() => showCart(true)} />;
   if (review) {
     return (
       <section className="panel workflow cart">
@@ -163,12 +182,50 @@ export function Trade(
           <button
             className="primary"
             disabled={!ready || busy}
-            onClick={confirm}
+            onClick={() => {
+              if (gift) {
+                dialog.current?.showModal();
+                cancelGift.current?.focus();
+              } else void confirm();
+            }}
           >
-            <Check size={18} />
-            Confirmar cambio
+            {gift ? <Gift size={18} /> : <Check size={18} />}
+            {gift ? "Es un regalo" : "Confirmar cambio"}
           </button>
         </div>
+        <dialog
+          ref={dialog}
+          className="undo-dialog gift"
+          aria-labelledby="gift-title"
+        >
+          <h2 id="gift-title">
+            {outgoing ? "¿Seguro que lo regalas?" : "¿Te lo regalan?"}
+          </h2>
+          <p>
+            {outgoing
+              ? "Das " + cromos(outgoing) + " y no recibes nada."
+              : "Recibes " + cromos(incoming) + " y no das nada."}
+          </p>
+          <div className="undo-options">
+            <button
+              type="button"
+              ref={cancelGift}
+              onClick={() => dialog.current?.close()}
+            >
+              Todavía no
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                dialog.current?.close();
+                void confirm();
+              }}
+            >
+              Sí, es un regalo
+            </button>
+          </div>
+        </dialog>
       </section>
     );
   }
@@ -178,6 +235,18 @@ export function Trade(
         <h1>Cambiar</h1>
         <ArrowLeftRight size={28} />
       </div>
+      <button
+        className="patio-start"
+        onClick={() => {
+          props.setPatio({ ...props.patio, open: true });
+          window.scrollTo(0, 0);
+        }}
+      >
+        <Megaphone size={20} /> Modo patio
+        {props.patio.wanted.length > 0 &&
+          " · " + props.patio.wanted.length + " me sirven"}
+        <ChevronRight size={20} />
+      </button>
       <div className="row gap">
         <SearchBox value={text} onChange={search} numeric />
         <button

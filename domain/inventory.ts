@@ -104,8 +104,9 @@ export function apply(
       if (!cmd.ids.length) throw Error("Añade algún cromo.");
       for (const id of cmd.ids) write(id, (quantities[id] ?? 0) + 1);
     } else {
-      if (!Object.keys(cmd.give).length || !Object.keys(cmd.take).length)
-        throw Error("Elige qué das y qué recibes.");
+      // One empty side is a gift. The UI asks for confirmation first.
+      if (!Object.keys(cmd.give).length && !Object.keys(cmd.take).length)
+        throw Error("Elige qué das o qué recibes.");
       for (const [id, q] of Object.entries(cmd.give)) {
         validate(q);
         if (!q || q > extras(quantities[id] ?? 0))

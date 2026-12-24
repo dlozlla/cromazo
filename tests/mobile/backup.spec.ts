@@ -14,6 +14,7 @@ test("saves a backup, restores it in another profile and undoes it", async ({
   await expect(progress).toContainText("1 de 570");
   await click(page, "Añadir 7");
   await expect(page.locator(".numbers")).toContainText("1 Repe");
+  await click(page, "Más opciones");
   await click(page, "Copia de seguridad");
   const waiting = page.waitForEvent("download");
   await click(page, "Guardar archivo");
@@ -39,6 +40,7 @@ test("saves a backup, restores it in another profile and undoes it", async ({
   await expect(progress).toContainText("0 de 570");
   await click(page, "Añadir 1");
   await expect(progress).toContainText("1 de 570");
+  await click(page, "Más opciones");
   await click(page, "Copia de seguridad");
   const picker = page.getByLabel("Elige un archivo");
   await picker.setInputFiles({
@@ -65,6 +67,7 @@ test("saves a backup, restores it in another profile and undoes it", async ({
   await expect(
     page.getByRole("article", { name: "7 Parada", exact: true }),
   ).toContainText("1 repe");
+  await click(page, "Más opciones");
   await click(page, "Deshacer copia recuperada");
   await click(page, "Sí, deshacer");
   await expect(

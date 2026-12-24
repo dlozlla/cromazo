@@ -56,7 +56,7 @@ These identifiers link product expectations to the [delivery plan](ROADMAP.md). 
 | AC9 | Search by card name, apply team and category filters and compare Tengo with Repes. | Tengo includes all owned cards and distinguishes single copies from extras on each row. Repes includes only cards with extras. |
 | AC10 | Cancel a multi-card trade. Preview a pack containing the same missing goal card twice, then correct or cancel it. | Cancellation keeps the original inventory. Completion increases in the preview for one distinct card only. Corrections recalculate subsequent entries and progress before saving. |
 | AC11 | From a fresh Azul album, use Equipos to search for `alaves` and select D. Alavés. Switch quantity views. | Me faltan shows 7 BIS, Tengo shows 7 (Tengo una) and 479 (1 repe), and Repes shows only 479. Clearing the team restores the current view across teams. |
-| AC12 | Give 479, review, return, receive two 474s, remove both in review and add 477 instead. | The search survives each return. The draft protects the last 479. Confirmation requires both sides and changes only 479 and 477, once. |
+| AC12 | Give 479, review, return, receive two 474s, remove both in review and add 477 instead. | The search survives each return. The draft protects the last 479. Confirmation changes only 479 and 477, once. With one empty side the button becomes **Es un regalo** ([D32](DECISIONS.md#patio-mode-and-gifts)). |
 | AC13 | In empty Verde select 7 and 7 BIS, enter four extras for 7 and return from review. | Retain both selections. Show two album cards, four extras and six physical cards. Saving sets quantities to five and one. Reload and open the undo confirmation. Cancel and check both quantities. Confirm and restore only the batch. |
 | AC14 | Open setup with two copies of 479. Enter four extras. | Show one existing extra first, then preview five copies. Reject negative, fractional or empty input. Cancellation preserves the original two. Require a new review if inventory changes after review. |
 | AC15 | Pin D. Alavés and Real Madrid, reload, unpin one and switch profile. | Keep every fixture visible. Retain the right favorites for each profile and collection with unchanged inventory. |
@@ -67,10 +67,12 @@ These identifiers link product expectations to the [delivery plan](ROADMAP.md). 
 | AC20 | Own every goal card except 122 BIS, plus stadiums and duplicates. Add 122 BIS, then undo. | Only 122 BIS is missing. Completion moves from 99.8% to 100% and back. No optional cards are needed. |
 | AC21 | Start a new season album and save 7 BIS. Switch to the old sample and back. | New profiles start with no cards. Reload retains the edit. The demo still has its own quantities, goal and undo. |
 | AC22 | Export an album with two copies of 7. In another profile holding one 1, review the backup, cancel, then import, reload and undo. | Cancel changes nothing. Import leaves two copies of 7 and no 1. Undo restores one 1. Damaged files and other collections are rejected with a reason. |
+| AC23 | In **Modo patio** enter a missing card, a duplicate, an unknown number and 122. Visit another section, remove one card and pass the rest to **Recibo**. | Only the missing card turns the screen green. 122 asks which variant. The field clears each time and the list survives the visit. The album is unchanged until the trade is confirmed. |
+| AC24 | Give one of two copies with nothing in return. Repeat with the last copy. Receive a card for nothing. | Ask before saving a gift. Refuse the last copy. Undo restores the album. |
 
 ## Backup
 
-**Approved · [D27](DECISIONS.md#backup-and-early-release).** **Mi colección → Copia de seguridad** saves the active album as a file or as text to copy. Restoring compares distinct cards, extras and total before and after, warns if the backup holds fewer cards, and asks before replacing the album.
+**Approved · [D27](DECISIONS.md#backup-and-early-release).** **Mi colección → Más opciones → Copia de seguridad** saves the active album as a file or as text to copy. Restoring compares distinct cards, extras and total before and after, warns if the backup holds fewer cards, and asks before replacing the album.
 
 ## Starting with an existing collection
 
@@ -94,7 +96,9 @@ These identifiers link product expectations to the [delivery plan](ROADMAP.md). 
 
 **Confirmed · [D20](DECISIONS.md#weekly-fixtures).** Show all of this week's league fixtures in **Partidos**. Highlight one or more favorite teams in the list and offer shortcuts to them. Tapping either team or a shortcut shows its cards in the active album with the [same four filters](DECISIONS.md#quantity-filters) as the album. Keep the current week up to date.
 
-**Local trial.** Show ten fictional fixtures for the real edition and three for each test collection per week with a visible disclaimer. Use device-local Monday through Sunday dates. Opponents rotate each week. Only D. Alavés and Real Madrid have cards in the current LaLiga sample. A team outside the catalog gets an explanatory message. A real, complete schedule needs an approved source, season mapping and handling for postponed fixtures.
+**Real album · [D29](DECISIONS.md#real-fixtures-and-a-simpler-home).** Show the next LaLiga matchday with local kickoff times and the update time. Each favorite shortcut shows that team's match. Keep the last data offline and say when an update fails. The 2025–26 album has no cards for Deportivo, Málaga or Racing, while Girona, Mallorca and Oviedo have cards but no matches.
+
+**Test collections.** Show three fictional fixtures per week with a visible disclaimer. Use device-local Monday through Sunday dates. Opponents rotate each week. Only D. Alavés and Real Madrid have cards in the current LaLiga sample. A team outside the catalog gets an explanatory message.
 
 ## Proposed trade matching
 
@@ -109,11 +113,12 @@ For example, the collector owns two 473s and no 474. The friend offers 473 and 4
 
 **Proposed · 2026-12-24 · Pending Product Owner review.** In suggested order.
 
-1. **Modo patio.** Build on the matching idea above. Type a number, tap **Siguiente**, see whether it is missing, owned or spare, and have the field clear itself. The iPhone numeric keypad has no Enter key, so a button is required. Needs only one phone with the app.
-2. **Regalos.** Allow a trade with one empty side after a confirmation. Keep protecting the last copy. This would change AC12.
-3. **Mis equipos.** In the public release, replace the fictional fixtures with favorite teams and their progress. Restore the schedule when a real source exists.
+1. **Modo patio.** Implemented on 2026-12-24 under [D31](DECISIONS.md#patio-mode-and-gifts). Build on the matching idea above. Type a number, tap **Siguiente**, see whether it is missing, owned or spare, and have the field clear itself. The iPhone numeric keypad has no Enter key, so a button is required. Needs only one phone with the app.
+2. **Regalos.** Implemented on 2026-12-24 under [D32](DECISIONS.md#patio-mode-and-gifts).
+3. **Partidos reales.** Implemented on 2026-12-24 under [D29](DECISIONS.md#real-fixtures-and-a-simpler-home).
 4. **Compartir lista.** Send missing cards or duplicates as text through the share sheet. Needs HTTPS.
 5. **Cambiar por QR.** Show missing cards and spares as a QR code and scan a friend's inside the app to see matches both ways, without a server. Two bits per card fit 590 cards in about 150 bytes. Needs HTTPS for the camera and an in-app scanner.
+6. **Valor de las cartas.** Observed on 2026-12-24. Friends often agree that one card is worth two or three others. Uneven trades such as 2 for 5 already work. A personal value per card could show **Das 6 · Recibes 5** in the review as a guide that never blocks a trade. First learn whether values are stable or change with each trade.
 
 ## Beyond the trial
 

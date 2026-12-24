@@ -11,7 +11,7 @@ import {
   X,
   HardDrive,
 } from "lucide-react";
-import { catalogs, laLiga, profiles } from "../adapters/catalogs";
+import { catalogs, laLiga, profileName, profiles } from "../adapters/catalogs";
 import { localRepository } from "../adapters/indexed-db";
 import { operationId } from "../application/operation-id";
 import { Conflict, type Scope } from "../application/repository";
@@ -23,6 +23,7 @@ import { emptyPack } from "../domain/pack";
 import { Matches } from "./Matches";
 import { Trade } from "./Trade";
 import { emptyBasket } from "../domain/trade";
+import { emptyPatio } from "../domain/patio";
 const repository = localRepository();
 const screens = [
   { label: "Mi colección", icon: BookOpen, view: Collection },
@@ -49,14 +50,44 @@ function preferredCatalog() {
     return laLiga;
   }
 }
+// The last profile survives closing the app. Read it once per page load so a
+// change in another tab cannot switch this one.
+const profileKey = "cromazo.profile";
+let lastProfile: string | undefined;
+function preferredProfile() {
+  if (lastProfile === undefined) {
+    let id: string | null = null;
+    try {
+      id = localStorage.getItem(profileKey);
+    } catch {
+      // Use the first profile when preferences cannot be read.
+    }
+    lastProfile = profiles.some((p) => p.id === id) ? id! : profiles[0].id;
+  }
+  return lastProfile;
+}
 export function Cromazo({ logo }: { logo: string }) {
   const preferred = useSyncExternalStore(
     subscribe,
     preferredCatalog,
     () => laLiga,
   );
-  const [profile, setProfile] = useState(profiles[0]),
+  const rememberedProfile = useSyncExternalStore(
+    subscribe,
+    preferredProfile,
+    () => profiles[0].id,
+  );
+  const [chosenProfile, setProfile] = useState<string>(),
     [selected, setCatalog] = useState<typeof laLiga>();
+  const profile = chosenProfile ?? rememberedProfile;
+  function chooseProfile(id: string) {
+    setProfile(id);
+    try {
+      localStorage.setItem(profileKey, id);
+    } catch {
+      // Keep selection usable when preferences cannot be stored.
+    }
+  }
   const catalog = selected ?? preferred;
   function chooseCatalog(id: string) {
     const next = catalogs.find((c) => c.id === id);
@@ -83,16 +114,18 @@ export function Cromazo({ logo }: { logo: string }) {
           </div>
           <label className="profile">
             <UserRound size={17} />
-            {profile}
+            {profileName(profile)}
             <ChevronDown size={16} />
             <select
               aria-label="Perfil"
               value={profile}
               disabled={busy}
-              onChange={(e) => setProfile(e.target.value)}
+              onChange={(e) => chooseProfile(e.target.value)}
             >
               {profiles.map((p) => (
-                <option key={p}>{p}</option>
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
               ))}
             </select>
           </label>
@@ -173,6 +206,7 @@ function Session({
     [error, fail] = useState("");
   const [pack, setPack] = useState(emptyPack);
   const [basket, setBasket] = useState(emptyBasket);
+  const [patio, setPatio] = useState(emptyPatio);
   const [settingUp, setSettingUp] = useState(false);
   const [attempt, retry] = useState(0);
   const lock = useRef(false);
@@ -266,6 +300,8 @@ function Session({
               setPack={setPack}
               basket={basket}
               setBasket={setBasket}
+              patio={patio}
+              setPatio={setPatio}
               startSetup={() => {
                 setSettingUp(true);
                 window.scrollTo(0, 0);

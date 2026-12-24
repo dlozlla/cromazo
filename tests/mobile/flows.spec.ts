@@ -258,7 +258,7 @@ test("edits an incomplete basket, returns to search and confirms the final selec
   await search.fill("479");
   await click(page, "Doy 479");
   await review.click();
-  await expect(confirm).toBeDisabled();
+  await expect(confirm).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Sumar Doy 479" }),
   ).toBeDisabled();
@@ -274,7 +274,7 @@ test("edits an incomplete basket, returns to search and confirms the final selec
   await check(page, "basket");
   await click(page, "Restar Recibo 474");
   await click(page, "Restar Recibo 474");
-  await expect(confirm).toBeDisabled();
+  await expect(confirm).toHaveCount(0);
   await click(page, "Seguir cambiando");
   await expect(search).toHaveValue("474");
   await expect(card(page, "Mbappé")).toContainText("Me falta");
@@ -339,11 +339,15 @@ test("marks an album by team, enters extras, revisits, saves and undoes a batch"
   await click(page, "Guardar colección");
   await expect(card(page, "Parada")).toContainText("4 repes");
   await page.reload();
+  const profile = page.getByLabel("Perfil", { exact: true });
+  await expect(profile).toHaveValue("Verde");
+  await profile.selectOption("Azul");
   await expect(card(page, "Parada")).toContainText("Tengo una");
-  await page.getByLabel("Perfil", { exact: true }).selectOption("Verde");
+  await profile.selectOption("Verde");
   await expect(card(page, "Parada")).toContainText("4 repes");
   await expect(card(page, "Garcés")).toContainText("Tengo una");
   await click(page, "Añadir 474");
+  await click(page, "Más opciones");
   const trigger = page.getByRole("button", {
     name: "Deshacer alta de colección",
   });
@@ -372,6 +376,7 @@ test("marks an album by team, enters extras, revisits, saves and undoes a batch"
 test("prefills existing extras, validates corrections and cancels without writing", async ({
   page,
 }) => {
+  await click(page, "Más opciones");
   await click(page, "Añadir mi colección");
   await expect(page.getByRole("button", { name: "7 · Parada" })).toBeDisabled();
   await click(page, "Mis repes");
@@ -391,6 +396,7 @@ test("prefills existing extras, validates corrections and cancels without writin
 test("requires a fresh review after a pack and isolates the draft by collection", async ({
   page,
 }) => {
+  await click(page, "Más opciones");
   await click(page, "Añadir mi colección");
   await click(page, "7 BIS · Garcés");
   await click(page, "Mis repes");

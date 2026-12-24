@@ -89,6 +89,18 @@ The team chose IndexedDB because the same transaction can guard the last copy, r
 
 **D28 · Approved · 2026-12-24 · Technical Architect.** Release a version without accounts to friends first. Add accounts and cloud storage only if that trial shows they are worthwhile. This supersedes the order of phases 6–9 in D9 and makes the services in D7 conditional. The [roadmap](ROADMAP.md) has the new sequence. Deployment itself still needs explicit authorization.
 
+## Real fixtures and a simpler home
+
+**D29 · Approved · 2026-12-24 · Supervising adult.** Connect **Partidos** in the real album to TheSportsDB, with direct requests from the app. This is the first external service and completes the live data requested in D20. The page shows the next matchday instead of the calendar week, so breaks in the season are not empty. The two test collections keep fictional fixtures. See the [design](ARCHITECTURE.md#live-fixtures) and the [source review](#p6-real-fixtures). Publishing terms must be reviewed before the public release.
+
+**D30 · Requested · 2026-12-24 · Supervising adult.** Keep the album screen simple. **Más opciones** holds occasional actions, namely album setup, backup and their undo. **Añadir mi colección** stays visible only while the album is empty, to help new collectors start.
+
+## Patio mode and gifts
+
+**D31 · Approved · 2026-12-24 · Product review.** Add **Modo patio** to **Cambiar**. A missing card turns the screen green and vibrates the phone where supported. iPhone browsers do not offer vibration, so the color and text must be enough on their own. This implements the first half of the [trade matching idea](PRODUCT.md#proposed-trade-matching).
+
+**D32 · Approved · 2026-12-24 · Product review.** Allow a trade with one empty side as a gift, given or received, after a confirmation. The last copy stays protected. This supersedes the two-sided requirement in AC12.
+
 ## Proposed
 
 ### P4 Accounts, if the trial justifies them
@@ -98,12 +110,22 @@ The team chose IndexedDB because the same transaction can guard the last copy, r
 - Keep Auth0. One adult account holds several child profiles, so siblings share it. Children have no Auth0 user and no email is collected from them. Sign-in stays optional.
 - Store only the Auth0 `sub`, a profile alias and color, and each album's collection, quantities and revision in Supabase. Keep the adult's email in Auth0.
 - Evaluate Auth0 as a Supabase third-party auth provider with row-level security keyed on `sub`. This could keep the site static and drop Drizzle (D11). Compare it with server-side access before choosing.
-- Give profiles a stable ID separate from their alias first. Today the name is the storage key, so renaming would lose the album.
+- Local profiles already have a [stable ID](ARCHITECTURE.md#profile-identity) separate from their name. Map each one to a cloud profile on first upload.
 - Before opening accounts to other families, review Spanish and EU rules on minors' data, the privacy notice, processor agreements, EU hosting, export and deletion. Seek specialist advice.
 
 ### P5 Product ideas for the creator
 
-**Proposed · 2026-12-24 · Review.** Pending the Product Owner's choice. See [the list](PRODUCT.md#proposed-next-features).
+**Proposed · 2026-12-24 · Review.** **Modo patio** and gifts were chosen in D31 and D32. The QR idea was liked and awaits the public release. See [the list](PRODUCT.md#proposed-next-features).
+
+### P6 Real fixtures
+
+**Resolved by [D29](#real-fixtures-and-a-simpler-home) · 2026-12-24 · Source review.** TheSportsDB was selected.
+
+- [openfootball](https://github.com/openfootball/football.json) is CC0, needs no key and allows browser requests. Checked on 2026-12-24, its 2026–27 file has all 380 matches, but upcoming ones have no kickoff time and the latest score is from 2026-09-20. A fallback for pairings only.
+- [football-data.org](https://www.football-data.org) reportedly covers LaLiga on a free tier of 10 requests per minute and needs an account and key. Terms, kickoff times and update delay are unverified. The key must never reach the browser.
+- **Preferred candidate.** [TheSportsDB](https://www.thesportsdb.com/docs_api_guide) offers a public free key and allows direct browser requests. Checked on 2026-12-24, `eventsround.php?id=4335&r=18&s=2026-2027` returned all ten matches with UTC kickoff times, and two of them (Real Madrid–Getafe, Betis–Alavés) matched a published schedule. Rate limits and publishing terms are unconfirmed. Review them before a public release.
+- Recommended shape. The app requests the matchday directly, stores the last good copy in the browser with its update time, limits refreshes to a few per day and shows saved data when offline. Never present fictional fixtures as real after a failure. Keep the source behind an adapter so it can be replaced. Allow the host in `connect-src` in `scripts/iphone.mjs`. The service sees the device IP address but receives no collection data.
+- Season mismatch. The catalog is 2025–26 and the league is now 2026–27. Girona, Mallorca and Oviedo have cards but no matches. Deportivo, Málaga and Racing have matches but no cards. Map names explicitly to catalog teams and explain missing teams.
 
 ### P3 Navigation
 

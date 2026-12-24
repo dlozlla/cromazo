@@ -1,3 +1,4 @@
+import { profileName } from "../adapters/catalogs";
 import { useState } from "react";
 import { ArrowLeft, Check, Copy, HardDrive, Save } from "lucide-react";
 import { createBackup, maxBackupLength, readBackup } from "../domain/backup";
@@ -40,6 +41,7 @@ export function Backup({
   const [incoming, setIncoming] = useState<Counts>();
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
+  const owner = profileName(profile);
   const backup = createBackup(catalog, album);
   const now = stats(album.goal, album.quantities);
 
@@ -111,7 +113,7 @@ export function Backup({
       <section className="workflow">
         <h1>Recuperar copia</h1>
         <p className="hint">
-          La copia sustituirá todo el álbum de {profile}. No se suma a lo que
+          La copia sustituirá todo el álbum de {owner}. No se suma a lo que
           tienes.
         </p>
         <div className="list">
@@ -157,7 +159,7 @@ export function Backup({
       {now.total ? (
         <>
           <p className="hint">
-            Guarda los {now.total} cromos de {profile} fuera de la app.
+            Guarda los {now.total} cromos de {owner} fuera de la app.
           </p>
           <button className="primary" onClick={saveFile}>
             <Save size={18} />

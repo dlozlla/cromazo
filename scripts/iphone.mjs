@@ -67,7 +67,7 @@ export async function phoneServer(
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "no-referrer",
       "Content-Security-Policy":
-        "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+        "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://www.thesportsdb.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
     });
     response.end(data);
   });

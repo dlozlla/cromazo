@@ -24,8 +24,8 @@ describe("device-local weekly fixtures", () => {
     ).toBe(true);
     expect(matches[0].away).not.toEqual(next[0].away);
   });
-  it("features every club exactly once, including all 20 real teams", () => {
-    for (const catalog of catalogs) {
+  it("features every sample club exactly once", () => {
+    for (const catalog of catalogs.filter((c) => c.sample)) {
       const names = sampleFixtures(catalog, new Date(2026, 11, 21)).flatMap(
         (m) => [m.home, m.away],
       );

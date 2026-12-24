@@ -12,6 +12,7 @@ import {
   BookPlus,
   ChevronRight,
   HardDrive,
+  Ellipsis,
 } from "lucide-react";
 import {
   browse,
@@ -41,6 +42,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
   const [details, setDetails] = useState(false);
   const [choosingTeam, setChoosingTeam] = useState(false);
   const [teamName, setTeamName] = useState("");
+  const [options, setOptions] = useState(false);
   const [backingUp, setBackingUp] = useState(false);
   const { cards } = catalog,
     counts = album.quantities;
@@ -57,6 +59,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
     setTeamName("");
   }
   function showBackup(open: boolean) {
+    setOptions(false);
     setBackingUp(open);
     window.scrollTo(0, 0);
   }
@@ -140,22 +143,15 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
           </div>
         )}
       </section>
-      <button
-        className="setup-start"
-        onClick={props.startSetup}
-        disabled={busy}
-      >
-        <BookPlus size={20} /> Añadir mi colección <ChevronRight size={20} />
-      </button>
-      <Undo {...props} kind="setup" />
-      <button
-        className="setup-start"
-        onClick={() => showBackup(true)}
-        disabled={busy}
-      >
-        <HardDrive size={20} /> Copia de seguridad <ChevronRight size={20} />
-      </button>
-      <Undo {...props} kind="import" />
+      {!progress.owned && !options && (
+        <button
+          className="setup-start"
+          onClick={props.startSetup}
+          disabled={busy}
+        >
+          <BookPlus size={20} /> Añadir mi colección <ChevronRight size={20} />
+        </button>
+      )}
       <section className="panel">
         <div className="flex items-center gap">
           <SearchBox
@@ -169,6 +165,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
             aria-pressed={!!filtered}
             onClick={() => {
               setChoosingTeam(false);
+              setOptions(false);
               setFilters(!filters);
             }}
           >
@@ -182,6 +179,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
             aria-controls="team-picker"
             onClick={() => {
               setFilters(false);
+              setOptions(false);
               setTeamName("");
               setChoosingTeam(!choosingTeam);
             }}
@@ -203,7 +201,32 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
               <X size={18} />
             </button>
           )}
+          <button
+            className="more"
+            aria-label="Más opciones"
+            aria-expanded={options}
+            aria-controls="album-options"
+            onClick={() => {
+              setFilters(false);
+              setChoosingTeam(false);
+              setOptions(!options);
+            }}
+          >
+            <Ellipsis size={22} />
+          </button>
         </div>
+        {options && (
+          <div className="album-options" id="album-options">
+            <button onClick={props.startSetup} disabled={busy}>
+              <BookPlus size={20} /> Añadir mi colección
+            </button>
+            <button onClick={() => showBackup(true)} disabled={busy}>
+              <HardDrive size={20} /> Copia de seguridad
+            </button>
+            <Undo {...props} kind="setup" />
+            <Undo {...props} kind="import" />
+          </div>
+        )}
         {choosingTeam && (
           <div className="team-picker" id="team-picker">
             <form
