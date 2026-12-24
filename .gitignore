@@ -1,0 +1,21 @@
+# Private, machine-local collaboration notes
+/.cromazo-local/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Local builds and checks
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+preview/
+.DS_Store
+*.log
+app/generated.css
