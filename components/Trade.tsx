@@ -244,7 +244,9 @@ export function Trade(
       >
         <Megaphone size={20} /> Modo patio
         {props.patio.wanted.length > 0 &&
-          " · " + props.patio.wanted.length + " me sirven"}
+          (props.patio.wanted.length === 1
+            ? " · 1 me sirve"
+            : " · " + props.patio.wanted.length + " me sirven")}
         <ChevronRight size={20} />
       </button>
       <div className="row gap">

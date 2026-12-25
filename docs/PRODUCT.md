@@ -62,13 +62,14 @@ These identifiers link product expectations to the [delivery plan](ROADMAP.md). 
 | AC15 | Pin D. Alavés and Real Madrid, reload, unpin one and switch profile. | Keep every fixture visible. Retain the right favorites for each profile and collection with unchanged inventory. |
 | AC16 | Open a favorite and a match opponent. Leave the schedule open across Sunday midnight. | Both routes show the selected team's cards and filters, or explain missing catalog coverage. On Monday show the new week automatically. |
 | AC17 | In fresh Azul tap 7, 7 BIS twice and 474 in the grid. Review, remove 474 and add one more 7. | Preview four cards, two new and two extras initially. The edit gives one new and three extras. Keep both 7 variants separate. Save as a single batch and undo together. |
-| AC18 | Enter a number, switch to the grid, tap a card, then return to the list. Add an unknown code. | Keep the entries and variant choices. Block review until corrected. Switching sections preserves the draft. Cancel, reload or change album scope to discard it. |
+| AC18 | Enter a number, switch to the grid, tap a card, then return to the list. Add an unknown code. | Keep the entries and variant choices. Block review until corrected. Keep each draft in its own profile and collection across navigation and reloads in the same tab. Cancel or save to clear it. |
 | AC19 | Add 7 BIS twice, filter to Real Madrid and add 474. Review and return. | Count two for D. Alavés and one for Real Madrid. Review all three, retain the team filter on return and show every selection again under Todos los equipos. |
 | AC20 | Own every goal card except 122 BIS, plus stadiums and duplicates. Add 122 BIS, then undo. | Only 122 BIS is missing. Completion moves from 99.8% to 100% and back. No optional cards are needed. |
 | AC21 | Start a new season album and save 7 BIS. Switch to the old sample and back. | New profiles start with no cards. Reload retains the edit. The demo still has its own quantities, goal and undo. |
 | AC22 | Export an album with two copies of 7. In another profile holding one 1, review the backup, cancel, then import, reload and undo. | Cancel changes nothing. Import leaves two copies of 7 and no 1. Undo restores one 1. Damaged files and other collections are rejected with a reason. |
 | AC23 | In **Modo patio** enter a missing card, a duplicate, an unknown number and 122. Visit another section, remove one card and pass the rest to **Recibo**. | Only the missing card turns the screen green. 122 asks which variant. The field clears each time and the list survives the visit. The album is unchanged until the trade is confirmed. |
 | AC24 | Give one of two copies with nothing in return. Repeat with the last copy. Receive a card for nothing. | Ask before saving a gift. Refuse the last copy. Undo restores the album. |
+| AC25 | Start a pack, select a spare for trade and collect missing numbers in patio mode. Reload, switch albums and return. | Restore each selection in its own album, recheck spares and missing cards, and require confirmation before changing inventory. |
 
 ## Backup
 

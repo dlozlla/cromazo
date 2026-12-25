@@ -101,6 +101,10 @@ The team chose IndexedDB because the same transaction can guard the last copy, r
 
 **D32 · Approved · 2026-12-24 · Product review.** Allow a trade with one empty side as a gift, given or received, after a confirmation. The last copy stays protected. This supersedes the two-sided requirement in AC12.
 
+## Draft recovery
+
+**D33 · 2026-12-25 · Requested in the development plan, implemented by Codex.** Resume pack entries, trade selections and the patio list after reload. This supersedes the reset on reload or album switch in AC18. Use tab-local session storage so two tabs can edit separate drafts for the same album. Closing the tab can end recovery. Inventory still requires an explicit save. See [draft storage](ARCHITECTURE.md#pack-drafts).
+
 ## Proposed
 
 ### P4 Accounts, if the trial justifies them

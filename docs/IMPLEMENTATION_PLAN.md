@@ -34,6 +34,7 @@ Use this matrix to track coverage against the [product scenarios](PRODUCT.md#acc
 | AC22 | Round-trip a full album, reject malformed or foreign backups, replace without adding and undo. | Download a file, reject a bad one, cancel, restore from text into another profile, reload and undo. |
 | AC23 | List a missing card once, skip owned cards, wait for a variant and report unknown numbers. | Check the green screen, vibration call, focus, variant choice, navigation and handover to the trade. |
 | AC24 | Accept one empty side, refuse the last copy and two empty sides. | Cancel and confirm a received gift. Give a spare and undo. |
+| AC25 | Check catalog changes, capped extras, interrupted saves and unavailable storage. | Reload all three drafts, switch profile and collection, then remove a spare and acquire a wanted card before reloading. |
 
 Also inject an aborted write and a failed upgrade. Verify recovery without data loss. Race two tabs on the same revision and verify no silent overwrite. Test identical retries and conflicting payloads for one ID. Exercise both commas and newlines and a stale undo. Run the [mobile checks](DESIGN.md#interaction-checks) at 375 px and 390 × 844. Verify the software keyboard and screen reader manually on a device.
 
@@ -46,13 +47,14 @@ Status on 2026-12-25. Done since the first commit are the last-profile memory, r
 - [x] **Second local commit** (2026-12-24). Later commits also need approval. See [repository setup](PROGRESS.md#repository-setup) for the author.
 - [ ] **iPhone check** (team). Patio mode, gifts, fixtures, the software keyboard, the last profile after closing the app, and a full export and import.
 - [ ] **Physical catalog check** (team). Compare at least two teams with real cards, including variants. See [Next trial](#next-trial).
-- [ ] **Keep drafts across a reload** (assistant). Persist the pack, trade basket and patio list per profile and collection. Today they live in React state in `components/Cromazo.tsx`. Discard entries whose cards or spare copies no longer exist.
+- [x] **Keep drafts across a reload** (2026-12-25). [D33](DECISIONS.md#draft-recovery) saves the pack, trade basket and patio list per profile and collection in the current tab.
 - [ ] **Profile management** (creator decides, assistant builds). Add, rename and delete. IDs are ready, but names are fixed in `adapters/catalogs.ts`. Ask for aliases, never real names, and confirm before deleting an album.
 - [ ] **TheSportsDB terms** (supervising adult). If they do not allow the release, replace `adapters/live-fixtures.ts` or hide the section.
 
 ### Release
 
-- [ ] **First GitHub push and green `ci`** (maintainer). The [compatible checkout](PROGRESS.md#repository-setup) is ready for the manual push and pull request. Protect `main` after the first result. Vercel setup remains part of the separately authorized release.
+- [x] **First GitHub push** (maintainer). Verified the [remote branch](PROGRESS.md#repository-setup) on 2026-12-25.
+- [ ] **First pull request and green `ci`** (maintainer). Protect `main` after the first result. Vercel setup remains part of the separately authorized release.
 - [ ] **Static build.** Set `output: "export"` in `next.config.ts`. A trial build succeeded on 2026-12-23. `npm start` and the Playwright server use `next start`, so they will need a static server. Add the security headers now used by `scripts/iphone.mjs`, including `connect-src`.
 - [ ] **Release approval**, then move the family collection with a backup. The public address is a new origin and starts empty.
 - [ ] **Offline use and installation** (phase 9). Needed where the playground has no connection.

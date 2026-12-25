@@ -42,7 +42,9 @@ See [AC1–AC21](PRODUCT.md#acceptance-scenarios) for test examples.
 
 ## Pack drafts
 
-Setup and the pack grid share catalog-order team grouping. The pack team filter affects only the displayed buttons. All entries contribute to the preview and commit. Both entry modes share one in-memory draft scoped to the current profile and catalog. Grid taps include an explicit card ID to disambiguate printed codes. Removing a position shifts the remaining choices with their codes. Text edits retain choices on the unchanged prefix. Derive grouped counts from the ordered preview. Submit one existing pack command for all resolved entries, preserving atomic save and undo.
+The versioned session storage adapter keys drafts by profile ID and catalog ID within a tab. Load after the album, cap outgoing copies at current extras and keep only missing patio cards outside the incoming selection. Recheck variant choices and remove unknown codes on catalog upgrades. Preserve unresolved text in the same catalog version for correction. Restore selections with a fresh review. A pending operation ID lets the adapter recognize a completed save from the album undo record after an interrupted confirmation. If storage is blocked, editing continues in memory.
+
+Setup and the pack grid share catalog-order team grouping. The pack team filter affects only the displayed buttons. All entries contribute to the preview and commit. Both entry modes share one draft scoped to the current profile and catalog. Grid taps include an explicit card ID to disambiguate printed codes. Removing a position shifts the remaining choices with their codes. Text edits retain choices on the unchanged prefix. Derive grouped counts from the ordered preview. Submit one existing pack command for all resolved entries, preserving atomic save and undo.
 
 ## Weekly schedule trial
 
@@ -60,7 +62,7 @@ Requests carry no profile or collection data, but the service sees the device IP
 
 ## Patio mode
 
-`domain/patio.ts` holds a draft with the last answer and the IDs of missing cards heard so far. It never writes to the album. The draft lives in the session beside the trade basket, so it survives navigation and is lost on reload. Passing the list to the trade adds one received copy per card through the usual basket rules. `components/Patio.tsx` calls `navigator.vibrate` only if available.
+`domain/patio.ts` holds a draft with the last answer and the IDs of missing cards heard so far. It never writes to the album. Only the wanted list survives reload. Open patio mode to resume with a fresh input and verdict. Passing the list to the trade adds one received copy per card through the usual basket rules. `components/Patio.tsx` calls `navigator.vibrate` only if available.
 
 ## Local repository contract
 
@@ -70,7 +72,7 @@ The [approved local adapter](DECISIONS.md#p1-local-persistence) uses IndexedDB. 
 | --- | --- |
 | Read catalog | Read the bundled version for the selected edition and search its array by ID, printed code or numeric component. A numeric search may return several candidates. |
 | Load album | Require a scope `(profileId, collectionId)`. Return its goal, catalog version, revision, quantities by card ID and eligible undo records. Missing entries mean zero for known cards only. |
-| Preview | Resolve printed codes against that catalog. Keep drafts in memory, bound to the reviewed scope and revision. A switch of profile or collection must never redirect pending work to the new album. |
+| Preview | Resolve printed codes against that catalog. Bind review to the current scope and revision. Restore tab drafts only after loading the album. A switch of profile or collection must never redirect pending work to the new album. |
 | Commit | Pass scope, operation ID, expected revision and resolved command. Use the same ID on double tap or retry. Return a committed receipt, a conflict, a validation error or a storage failure. |
 | Undo | Submit a new scoped command referencing the target operation. Apply the inverse once, mark the target undone and preserve unrelated changes. Reject unsafe reversals rather than overwriting later edits. |
 

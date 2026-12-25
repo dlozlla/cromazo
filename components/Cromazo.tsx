@@ -12,6 +12,7 @@ import {
   HardDrive,
 } from "lucide-react";
 import { catalogs, laLiga, profileName, profiles } from "../adapters/catalogs";
+import { loadDrafts, storeDrafts } from "../adapters/drafts";
 import { localRepository } from "../adapters/indexed-db";
 import { operationId } from "../application/operation-id";
 import { Conflict, type Scope } from "../application/repository";
@@ -215,7 +216,12 @@ function Session({
     let active = true;
     repository.load({ profile, catalog }).then(
       (a) => {
-        if (active) setAlbum(a);
+        if (!active) return;
+        const drafts = loadDrafts({ profile, catalog }, a);
+        setPack(drafts.pack);
+        setBasket(drafts.basket);
+        setPatio(drafts.patio);
+        setAlbum(a);
       },
       (err) => {
         if (active) fail(problem(err));
@@ -225,6 +231,10 @@ function Session({
       active = false;
     };
   }, [profile, catalog, attempt]);
+  useEffect(() => {
+    if (album && !busy)
+      storeDrafts({ profile, catalog }, { pack, basket, patio });
+  }, [album, busy, profile, catalog, pack, basket, patio]);
   useEffect(() => {
     if (message) {
       const t = setTimeout(() => notify(""), 1600);
@@ -238,8 +248,12 @@ function Session({
     fail("");
     notify("");
     try {
+      const operation = operationId();
+      const { kind } = command;
+      if (kind === "pack" || kind === "trade")
+        storeDrafts(scope, { pack, basket, patio }, { kind, operation });
       const updated = await repository.commit(scope, {
-        operation: operationId(),
+        operation,
         command,
         revision: album.revision,
       });

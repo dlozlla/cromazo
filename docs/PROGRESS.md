@@ -2,13 +2,13 @@
 
 _Last updated 2026-12-25_
 
-**Between phases 5b and 8 · Feature work is ready for an iPhone check. Release preparation comes next.** The app runs locally with no accounts. Nothing has been pushed or deployed.
+**Between phases 5b and 8 · Feature work is ready for an iPhone check. Release preparation comes next.** The app runs locally with no accounts. The prototype branch is on GitHub. Deployment is pending.
 
 ## Resume here
 
 1. Read [AGENTS.md](../AGENTS.md), this file, [DECISIONS](DECISIONS.md) and [Next work](IMPLEMENTATION_PLAN.md#next-work), which holds the ordered task list with owners.
-2. Use the SHA-256 checkout described in [repository setup](#repository-setup) for GitHub work. The next repository step is the maintainer’s manual push.
-3. **The next coding task is to keep pack and trade drafts across a reload.** It was proposed and awaits a go-ahead. The team can do the iPhone check meanwhile.
+2. Use the SHA-256 checkout described in [repository setup](#repository-setup) for GitHub work. The maintainer handles commits and pushes. The first pull request is pending.
+3. **Next product decision** — ask the creator how to manage profile aliases. On the iPhone, try reloading a pack, a trade and a patio list in the same tab before confirming.
 
 **Direction agreed on 2026-12-24.** Backup first, then a release without accounts, then a trial with friends. Accounts and cloud storage follow only if that trial supports them ([D27 and D28](DECISIONS.md#backup-and-early-release)).
 
@@ -29,10 +29,12 @@ _Last updated 2026-12-25_
 
 - On 2026-12-25, the maintainer supplied the public GitHub remote and reserved the first push for manual execution. Its `main` already contains an Apache License. The remote uses SHA-256 object IDs and the original local checkout uses SHA-1, so a fetch between them fails.
 - The adjacent `cromazo-github` checkout uses the remote's object format. Its `feature/local-prototype` branch starts from `origin/main` and carries the two project commits with new IDs and locally verified SSH signatures. Both project trees matched the originals byte for byte, and the original checkout and its commit IDs were retained. Git uses the Homebrew executable, and the separate Apple Command Line Tools are selected.
-- The new checkout has a repository-local neutral Git identity. Keep it until the maintainer supplies a GitHub no-reply address. The write credential still needs to be established on the Mac.
-- Push `feature/local-prototype` from `cromazo-github`, then open a pull request into `main` to run Checks. The workflow uses `actions/checkout@v7` to support the remote's object format. Once `ci` has reported, require pull requests and that check as described in the [repository requirements](ARCHITECTURE.md#confirmed-quality-and-repository-requirements).
+- The new checkout has a repository-local neutral Git identity. Keep it until the maintainer supplies a GitHub no-reply address. The first manual push is visible on GitHub.
+- The first push of `feature/local-prototype` reached `dd4bb7c`. Open a pull request into `main` to run Checks. The workflow uses `actions/checkout@v7` to support the remote's object format. Once `ci` has reported, require pull requests and that check as described in the [repository requirements](ARCHITECTURE.md#confirmed-quality-and-repository-requirements).
 
 ## Completed
+
+- Implemented [D33](DECISIONS.md#draft-recovery) on `feature/local-prototype` in the SHA-256 checkout.
 
 - Preserved the product scope, roles and roadmap. The creator selected the [blue C](DESIGN.md#approved-direction) and approved transparent gaps in the dark version. The original drawing and unused drafts are outside the public files.
 - Implemented the [local contract](ARCHITECTURE.md#local-repository-contract) with IndexedDB under D16. The Next.js app has two synthetic profiles, two independent sample catalogs, lookup, direct quantity edits, filters, progress, pack preview and undo, and reviewed multi-card trades.
@@ -60,11 +62,13 @@ _Last updated 2026-12-25_
 - Backup, fixtures, patio mode and gifts have not been tried on a physical iPhone. iPhone browsers cannot vibrate, and the camera needed for QR scanning requires HTTPS.
 - Follow the [phone trial](IMPLEMENTATION_PLAN.md#next-trial). Check the season album against physical cards, especially the [reconciled variants](CATALOG.md#reconciliation-notes). The original seven-card iPhone persistence check passed. The updated season still needs on-device confirmation.
 - The import uses reviewed JSON. The source lists were available as extracted text. No original PDFs or artwork are bundled. Extra promotions remain out of scope. See [coverage](CATALOG.md#coverage-and-sources).
-- Fixtures depend on a free third-party service whose publishing terms are unreviewed. Local data has no automatic backup. Export it by hand. A reload discards pack and trade drafts. Discuss privacy and services before starting phase 6.
+- Fixtures depend on a free third-party service whose publishing terms are unreviewed. Local data has no automatic backup. Export it by hand. Closing the tab can discard unconfirmed drafts. Discuss privacy and services before starting phase 6.
 - Local tooling used Node 26.4.0 and npm 11.17.0. The installed binary lacks the LTS flag. Shell DNS access was unavailable. The [pinned LTS toolchain](ARCHITECTURE.md#phase-2-foundation) and Linux workflow remain unverified. The first lockfile was resolved using cached npm package metadata and archives. npm reports a deprecation warning for ESLint 9.
-- Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. The first manual push, Linux CI results and main protection are pending.
+- Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. Linux CI results and main protection are pending.
 
 ## Validation
+
+- **2026-12-25, draft recovery.** Lint, strict types, 76 unit tests, production build, portable preview and 37 Playwright cases passed in a local copy based on the SHA-256 branch. Inspected the restored patio list in mobile Chromium. The first run used an outdated button name in the new test. Fixed the singular label and assertion, then reran the full browser suite. Physical iPhone checks are pending.
 
 - **2026-12-24, backup, profiles, fixtures, menu, patio mode and gifts.** Lint, strict types, 73 unit tests, production build, portable preview and all 36 Playwright cases passed on the development Mac. A separate check through the phone server loaded ten real matches for round 18. Automated tests use a simulated service. The share sheet, file saving and copying on a physical iPhone remain unverified. Entries below are historical.
 

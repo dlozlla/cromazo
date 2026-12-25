@@ -291,7 +291,7 @@ test("edits an incomplete basket, returns to search and confirms the final selec
   await expect(card(page, "Mbappé")).toContainText("Me falta");
   await expect(review).toHaveCount(0);
 });
-test("drops a draft when changing profiles", async ({ page }) => {
+test("isolates the trade draft when changing profiles", async ({ page }) => {
   await click(page, "Cambiar");
   await click(page, "Doy 479");
   await page.getByLabel("Perfil", { exact: true }).selectOption("Verde");
@@ -600,4 +600,59 @@ test("groups pack numbers by team and keeps one batch across team filters", asyn
   await expect(page.locator(".pack-summary b")).toHaveText(["3", "2", "1"]);
   await click(page, "Cancelar");
   await expect(page.locator(".pack-summary b")).toHaveText(["0", "0", "0"]);
+});
+
+test("restores drafts only in their own album and rechecks available copies", async ({
+  page,
+}) => {
+  const profile = page.getByLabel("Perfil", { exact: true });
+  const collection = page.getByLabel("Mis colecciones");
+  const review = page.getByRole("button", { name: /^Revisar ·/ });
+  await click(page, "Abrir sobre");
+  await click(page, "Cuadrícula");
+  await click(page, "Añadir al lote 7");
+  await click(page, "Por número");
+  await page.getByLabel("Número del sobre").fill("474");
+  await click(page, "Cambiar");
+  await click(page, "Doy 479");
+  await click(page, "Recibo 477");
+  await click(page, "Modo patio");
+  await page.getByLabel("Número que dice tu amigo").fill("474");
+  await click(page, "Siguiente");
+  await expect(page.getByText("Me sirven (1)")).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator(".meter-label")).toContainText("4 de 7");
+  await click(page, "Cambiar");
+  await expect(review).toHaveText("Revisar · Doy 1 · Recibo 1");
+  await click(page, "Modo patio · 1 me sirve");
+  await expect(page.getByText("Me sirven (1)")).toBeVisible();
+  await check(page, "restored-patio");
+  await click(page, "Abrir sobre");
+  await expect(page.getByLabel("Variante 1")).toHaveValue("par");
+  await expect(page.getByLabel("Número del sobre")).toHaveValue("474");
+  await collection.selectOption("test");
+  await expect(page.locator("textarea")).toHaveValue("");
+  await collection.selectOption("liga");
+  await expect(page.locator("textarea")).toHaveValue("7");
+  await profile.selectOption("Verde");
+  await expect(page.locator("textarea")).toHaveValue("");
+  await profile.selectOption("Azul");
+  await expect(page.getByLabel("Número del sobre")).toHaveValue("474");
+
+  await click(page, "Mi colección");
+  await click(page, "Quitar 479");
+  await expect(card(page, "Coudet")).toContainText("Tengo una");
+  await click(page, "Añadir 474");
+  await expect(page.locator(".meter-label")).toContainText("5 de 7");
+  await page.reload();
+  await click(page, "Cambiar");
+  await expect(review).toHaveText("Revisar · Doy 0 · Recibo 1");
+  await click(page, "Cancelar");
+  await click(page, "Modo patio");
+  await expect(page.getByText("Me sirven (0)")).toBeVisible();
+  await page.reload();
+  await click(page, "Cambiar");
+  await expect(card(page, "Coudet")).toBeVisible();
+  await expect(review).toHaveCount(0);
 });
