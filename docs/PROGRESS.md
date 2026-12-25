@@ -1,13 +1,13 @@
 # Project handoff
 
-_Last updated 2026-12-24_
+_Last updated 2026-12-25_
 
 **Between phases 5b and 8 · Feature work is ready for an iPhone check. Release preparation comes next.** The app runs locally with no accounts. Nothing has been pushed or deployed.
 
 ## Resume here
 
 1. Read [AGENTS.md](../AGENTS.md), this file, [DECISIONS](DECISIONS.md) and [Next work](IMPLEMENTATION_PLAN.md#next-work), which holds the ordered task list with owners.
-2. Run `git status` as described in [repository setup](#repository-setup). All work up to 2026-12-24 is committed locally.
+2. Use the SHA-256 checkout described in [repository setup](#repository-setup) for GitHub work. The next repository step is the maintainer’s manual push.
 3. **The next coding task is to keep pack and trade drafts across a reload.** It was proposed and awaits a go-ahead. The team can do the iPhone check meanwhile.
 
 **Direction agreed on 2026-12-24.** Backup first, then a release without accounts, then a trial with friends. Accounts and cloud storage follow only if that trial supports them ([D27 and D28](DECISIONS.md#backup-and-early-release)).
@@ -23,14 +23,14 @@ _Last updated 2026-12-24_
 | Would a personal value per card help, as in "this one is worth 3"? See the [idea](PRODUCT.md#proposed-next-features). | Creator |
 | Which collection do the friends have? The catalog is 2025–26 and the league is in 2026–27. | Creator |
 | Do the TheSportsDB terms allow the public release? | Supervising adult |
-| Which GitHub owner, visibility and no-reply address, and which Vercel account? | Supervising adult |
+| Which GitHub no-reply address and Vercel account? | Supervising adult |
 
 ## Repository setup
 
-- Branch `feature/local-prototype`, two local commits as of 2026-12-24, no remote. The history exists only on this Mac.
-- Plain `git` fails because the selected Xcode does not load. Run `export DEVELOPER_DIR=/Library/Developer/CommandLineTools` first.
-- The global Git identity contains a personal email address, which must stay out of public metadata. Both commits used a neutral author passed on the command line, `git -c user.name="Cromazo" -c user.email="cromazo@example.invalid" commit`. Do the same until the supervising adult sets a GitHub no-reply address for this repository. Consider rewriting the author before the first push.
-- To publish, create an empty GitHub repository, confirm its owner and visibility, name the shared branch `main` and push only with authorization. Once `ci` has reported, require pull requests and that check as described in the [repository requirements](ARCHITECTURE.md#confirmed-quality-and-repository-requirements).
+- On 2026-12-25, the maintainer supplied the public GitHub remote and reserved the first push for manual execution. Its `main` already contains an Apache License. The remote uses SHA-256 object IDs and the original local checkout uses SHA-1, so a fetch between them fails.
+- The adjacent `cromazo-github` checkout uses the remote's object format. Its `feature/local-prototype` branch starts from `origin/main` and carries the two project commits with new IDs and locally verified SSH signatures. Both project trees matched the originals byte for byte, and the original checkout and its commit IDs were retained. Git uses the Homebrew executable, and the separate Apple Command Line Tools are selected.
+- The new checkout has a repository-local neutral Git identity. Keep it until the maintainer supplies a GitHub no-reply address. The write credential still needs to be established on the Mac.
+- Push `feature/local-prototype` from `cromazo-github`, then open a pull request into `main` to run Checks. The workflow uses `actions/checkout@v7` to support the remote's object format. Once `ci` has reported, require pull requests and that check as described in the [repository requirements](ARCHITECTURE.md#confirmed-quality-and-repository-requirements).
 
 ## Completed
 
@@ -62,7 +62,7 @@ _Last updated 2026-12-24_
 - The import uses reviewed JSON. The source lists were available as extracted text. No original PDFs or artwork are bundled. Extra promotions remain out of scope. See [coverage](CATALOG.md#coverage-and-sources).
 - Fixtures depend on a free third-party service whose publishing terms are unreviewed. Local data has no automatic backup. Export it by hand. A reload discards pack and trade drafts. Discuss privacy and services before starting phase 6.
 - Local tooling used Node 26.4.0 and npm 11.17.0. The installed binary lacks the LTS flag. Shell DNS access was unavailable. The [pinned LTS toolchain](ARCHITECTURE.md#phase-2-foundation) and Linux workflow remain unverified. The first lockfile was resolved using cached npm package metadata and archives. npm reports a deprecation warning for ESLint 9.
-- Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. GitHub synchronization, CI results and main protection remain pending authorization and remote setup.
+- Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. The first manual push, Linux CI results and main protection are pending.
 
 ## Validation
 

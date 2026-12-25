@@ -39,7 +39,7 @@ Also inject an aborted write and a failed upgrade. Verify recovery without data 
 
 ## Next work
 
-Status on 2026-12-24. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
+Status on 2026-12-25. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
 
 ### Before the release
 
@@ -52,7 +52,7 @@ Status on 2026-12-24. Done since the first commit are the last-profile memory, r
 
 ### Release
 
-- [ ] **GitHub and Vercel accounts** (supervising adult), then the first push and a green `ci`. The Linux workflow has never run.
+- [ ] **First GitHub push and green `ci`** (maintainer). The [compatible checkout](PROGRESS.md#repository-setup) is ready for the manual push and pull request. Protect `main` after the first result. Vercel setup remains part of the separately authorized release.
 - [ ] **Static build.** Set `output: "export"` in `next.config.ts`. A trial build succeeded on 2026-12-23. `npm start` and the Playwright server use `next start`, so they will need a static server. Add the security headers now used by `scripts/iphone.mjs`, including `connect-src`.
 - [ ] **Release approval**, then move the family collection with a backup. The public address is a new origin and starts empty.
 - [ ] **Offline use and installation** (phase 9). Needed where the playground has no connection.
