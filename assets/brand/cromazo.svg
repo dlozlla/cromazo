@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="800" viewBox="836 24 800 800" role="img" aria-labelledby="title">
+  <title id="title">Cromazo</title>
+  <defs>
+    <pattern id="strings" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fff"/>
+      <path d="M0 10V0H10" fill="none" stroke="#031044" stroke-width="4"/>
+    </pattern>
+    <pattern id="mint" width="19" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="19" height="19" fill="#fff"/>
+      <rect width="12" height="19" fill="#15e6ca"/>
+    </pattern>
+    <pattern id="red" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(50)">
+      <rect width="18" height="18" fill="#fff"/>
+      <rect width="10" height="18" fill="#f51626"/>
+    </pattern>
+    <g id="card-frame">
+      <rect x="-61" y="-86" width="122" height="172" rx="8" fill="#07a900" stroke-width="5"/>
+      <path d="M-55-62V-74Q-55-80-48-80H-24L-48-77Q-52-77-55-62" stroke="none" fill="#9cf458"/>
+    </g>
+    <g id="card-tabs" fill="#ffbf00">
+      <rect x="-45" y="-70" width="39" height="36" rx="6"/>
+      <rect x="-45" y="41" width="90" height="29" rx="7"/>
+      <path d="M-41 54Q-41 46-36 46H-17L-34 48Q-39 49-41 54M-41-57Q-42-67-36-66H-19L-34-64Q-40-64-41-57" stroke="none" fill="#fff59b"/>
+    </g>
+    <g id="mint-card">
+      <use xlink:href="#card-frame"/>
+      <rect x="-45" y="-67" width="90" height="123" rx="5" fill="url(#mint)"/>
+      <path d="M-42 6L20-64H43V-43L-33 38H-42Z" stroke="none" fill="#fff" opacity=".34"/>
+      <use xlink:href="#card-tabs"/>
+    </g>
+  </defs>
+
+  <g id="letter">
+    <path fill="#031044" d="M1602 49L1516 183L1233 181C1110 181 1046 241 1006 380C958 550 1059 676 1218 668L1568 649L1475 798H1161C937 798 819 569 893 331C950 145 1050 57 1280 52Z"/>
+    <path fill="#00efef" d="M1571 66L1506 166L1233 164C1109 164 1033 229 990 375C936 559 1050 694 1219 685L1536 667L1466 781H1161C949 781 838 561 909 336C965 156 1058 74 1280 69Z"/>
+    <path fill="#0032f5" d="M1543 82L1498 150L1241 149C1182 149 1131 166 1084 210C1041 249 1010 307 990 375C971 440 974 515 1011 588C1050 669 1122 705 1220 700L1507 685L1457 765H1161C963 765 855 554 925 341C979 171 1066 89 1280 84Z"/>
+    <path fill="#fff" d="M983 251Q1038 149 1145 121Q1052 164 983 251M1340 708L1480 700L1456 737L1467 711Z"/>
+  </g>
+
+  <g fill="#fff" stroke="#031044" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g id="racket" transform="translate(1174 246) rotate(48)">
+      <path fill="#ff1616" stroke-width="5" d="M-44 0C-44-35-25-61 0-61C25-61 44-35 44 0C44 48 9 57 9 83H-9C-9 57-44 48-44 0Z"/>
+      <ellipse rx="34" ry="51" fill="url(#strings)"/>
+      <path d="M-10 58Q0 61 10 58L0 75Z" stroke-width="3"/>
+      <rect x="-13" y="78" width="26" height="53" rx="6" fill="#c5c6cf" stroke-width="5"/>
+      <path d="M-12 87L12 83M-12 99L12 95M-12 111L12 107M-12 123L12 119" stroke-width="2.6"/>
+      <path d="M-9 124L9 121V126H-9Z" fill="#ff1616" stroke="none"/>
+      <path d="M-39-5Q-39-38-16-50Q-35-35-39-5" stroke="none"/>
+    </g>
+    <g id="basketball">
+      <circle cx="1143" cy="410" r="71" fill="#ff8200"/>
+      <path fill="#fa5000" stroke="none" d="M1075 427A70 70 0 0 0 1212 397Q1199 465 1144 470Q1098 470 1075 427"/>
+      <path fill="none" stroke-width="5" d="M1106 470Q1140 369 1181 353M1072 412C1117 377 1171 391 1195 456M1142 341Q1121 360 1147 383Q1179 371 1211 392M1136 349Q1140 362 1156 374M1095 359Q1112 358 1126 364"/>
+      <path stroke="none" d="M1080 414Q1092 359 1127 351Q1093 372 1080 414"/>
+      <circle cx="1143" cy="410" r="71" fill="none" stroke-width="6"/>
+    </g>
+    <g id="football">
+      <circle cx="1138" cy="559" r="63"/>
+      <path fill="#c2c7d7" stroke="none" d="M1080 571Q1139 641 1194 538C1208 619 1100 652 1080 571"/>
+      <path fill="none" d="M1081 534L1100 520L1117 535L1143 527L1153 507L1183 515M1100 520L1110 504M1143 527L1163 546L1185 540L1198 555M1163 546L1153 575L1126 581L1109 563L1088 564L1083 583M1126 581L1125 605L1106 614M1153 575L1167 593L1196 582M1167 593L1151 612L1125 605M1151 612V619"/>
+      <path fill="#031044" stroke="none" d="M1088 564L1085 544L1100 520L1119 534L1109 564ZM1125 580L1154 573L1168 593L1152 613L1123 606ZM1138 497L1149 507L1140 527L1161 548L1186 541L1177 514L1157 506L1150 499ZM1155 512L1172 517L1180 536L1164 540L1147 525ZM1195 551L1201 549L1196 582L1186 588Z"/>
+      <path stroke="none" d="M1092 553Q1093 536 1103 530L1106 534Z"/>
+      <circle cx="1138" cy="559" r="63" fill="none" stroke-width="6"/>
+    </g>
+    <g id="cards">
+      <g transform="translate(1331 281) rotate(51) scale(.74 .99)">
+        <use xlink:href="#card-frame"/>
+        <rect x="-45" y="-67" width="90" height="124" rx="5" fill="url(#red)"/>
+        <use xlink:href="#card-tabs"/>
+      </g>
+      <use xlink:href="#mint-card" transform="translate(1313 558) skewX(-3)"/>
+      <use xlink:href="#mint-card" transform="translate(1411 438) skewX(-1)"/>
+    </g>
+  </g>
+</svg>
