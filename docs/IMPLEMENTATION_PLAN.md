@@ -40,7 +40,7 @@ Also inject an aborted write and a failed upgrade. Verify recovery without data 
 
 ## Next work
 
-Status on 2026-12-25. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
+Status on 2026-12-26. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
 
 ### Before the release
 
@@ -48,16 +48,21 @@ Status on 2026-12-25. Done since the first commit are the last-profile memory, r
 - [ ] **iPhone check** (team). Patio mode, gifts, fixtures, the software keyboard, the last profile after closing the app, and a full export and import.
 - [ ] **Physical catalog check** (team). Compare at least two teams with real cards, including variants. See [Next trial](#next-trial).
 - [x] **Keep drafts across a reload** (2026-12-25). [D33](DECISIONS.md#draft-recovery) saves the pack, trade basket and patio list per profile and collection in the current tab.
-- [ ] **Profile management** (creator decides, assistant builds). Add, rename and delete. IDs are ready, but names are fixed in `adapters/catalogs.ts`. Ask for aliases, never real names, and confirm before deleting an album.
 - [ ] **TheSportsDB terms** (supervising adult). If they do not allow the release, replace `adapters/live-fixtures.ts` or hide the section.
 
 ### Release
 
 - [x] **First GitHub push** (maintainer). Verified the [remote branch](PROGRESS.md#repository-setup) on 2026-12-25.
 - [ ] **First pull request and green `ci`** (maintainer). Protect `main` after the first result. Vercel setup remains part of the separately authorized release.
-- [ ] **Static build.** Set `output: "export"` in `next.config.ts`. A trial build succeeded on 2026-12-23. `npm start` and the Playwright server use `next start`, so they will need a static server. Add the security headers now used by `scripts/iphone.mjs`, including `connect-src`.
+- [x] **Static build** (2026-12-26). Local and browser tests serve the exported site with the [release headers](ARCHITECTURE.md#static-release). Verify the hosted response after approval.
 - [ ] **Release approval**, then move the family collection with a backup. The public address is a new origin and starts empty.
 - [ ] **Offline use and installation** (phase 9). Needed where the playground has no connection.
+
+### After release preparation
+
+- [ ] **MegaCracks 2026–27 and Liga Este 2026–27**. Review the [candidate sources](CATALOG.md#next-collections), agree on completion rules and test separate albums before enabling each edition.
+- [ ] **Adrenalyn XL 2026–27**. Add after publication and checklist review. Preserve the 2025–26 album.
+- [ ] **Profile management** (creator decides, assistant builds). Add, rename and delete. IDs are ready, but names are fixed in `adapters/catalogs.ts`. Ask for aliases, never real names, and confirm before deleting an album.
 
 ### Trial with friends
 

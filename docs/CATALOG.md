@@ -24,3 +24,7 @@ Reviewed the indexed text of the publisher's lists. Page images were unavailable
 2. Keep the four text fields in order — stable ID, display code, display name, team. Use an empty team for a neutral card. Retain the same IDs across corrections. Increase the numeric suffix of the version.
 3. Run `npm run catalog -- /path/to/reviewed.json` for a dry run and review the reported changes. The [edition adapter](../adapters/laliga.ts) validates the version, fields, teams, code ranges, BIS membership, duplicates and gaps. It derives series, categories and sort order. The CLI also compares each code's ID with the bundled release.
 4. After review run `npm run catalog -- /path/to/reviewed.json --write`, then `npm run catalog`, the [checks](../README.md#verify) and `npm run preview:file`. Adding new releases or renumbering needs a reviewed mapping and tests first. Never reuse this edition's inventory scope for a new season.
+
+## Next collections
+
+[D34](DECISIONS.md#release-and-season-priorities) prioritizes two Spanish 2026–27 albums after release preparation. Candidate indexes for review are [MegaCracks by edition](https://www.decromosconjr.es/megacracks-2026-27-listado-ediciones/) and [Liga Este by edition](https://www.decromosconjr.es/liga-este-2026-27-listado-ediciones/). Verify against publisher lists and physical samples before import. Confirm which updates and variants count with the creator. Give each album a distinct ID and validate its own numbering scheme. Add Adrenalyn XL 2026–27 once the publisher releases the checklist.

@@ -13,7 +13,7 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open [Cromazo on localhost](http://127.0.0.1:3000). For a production build, run `npm run build` then `npm start -- --hostname 127.0.0.1`. No environment file is required. Tailwind utilities and base styles are compiled before dev, build and the portable preview. Restart dev after introducing new utility classes.
+Open [Cromazo on localhost](http://127.0.0.1:3000). For a production build, run `npm run build` then `npm start`. This serves the static export in `out/` on 127.0.0.1 port 3000. Use `npm start -- --hostname 127.0.0.1 --port 3100` for another port. Restart the server after rebuilding. See [release checks](docs/ARCHITECTURE.md#static-release). No environment file is required. Tailwind utilities and base styles are compiled before dev, build and the portable preview. Restart dev after introducing new utility classes.
 
 For a quick desktop trial without a server, run `npm run preview:file` and open `preview/Cromazo.html` in a browser with IndexedDB. This generated file embeds the same React screens, styles and logo. Local-file storage varies by browser. Use the same HTTP origin and browser profile for repeatable persistence tests. This preview does not install a PWA.
 

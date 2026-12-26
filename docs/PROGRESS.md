@@ -1,14 +1,14 @@
 # Project handoff
 
-_Last updated 2026-12-25_
+_Last updated 2026-12-26_
 
-**Between phases 5b and 8 · Feature work is ready for an iPhone check. Release preparation comes next.** The app runs locally with no accounts. The prototype branch is on GitHub. Deployment is pending.
+**Phase 8 · Static release preparation. The export passed local checks.** The app runs locally with no accounts. The prototype branch is on GitHub. Deployment is pending.
 
 ## Resume here
 
 1. Read [AGENTS.md](../AGENTS.md), this file, [DECISIONS](DECISIONS.md) and [Next work](IMPLEMENTATION_PLAN.md#next-work), which holds the ordered task list with owners.
 2. Use the SHA-256 checkout described in [repository setup](#repository-setup) for GitHub work. The maintainer handles commits and pushes. The first pull request is pending.
-3. **Next product decision** — ask the creator how to manage profile aliases. On the iPhone, try reloading a pack, a trade and a patio list in the same tab before confirming.
+3. **Next steps** — check GitHub CI, review the fixture provider terms and confirm the Vercel project before deployment. Then prepare the [2026–27 albums](CATALOG.md#next-collections). On the iPhone, try reloading a pack, a trade and a patio list in the same tab before confirming.
 
 **Direction agreed on 2026-12-24.** Backup first, then a release without accounts, then a trial with friends. Accounts and cloud storage follow only if that trial supports them ([D27 and D28](DECISIONS.md#backup-and-early-release)).
 
@@ -21,7 +21,7 @@ _Last updated 2026-12-25_
 | How are profiles added, renamed and deleted? Do they have a color or a drawing? | Creator |
 | Is the **⋯** menu understood without an explanation? | Creator, by trying it |
 | Would a personal value per card help, as in "this one is worth 3"? See the [idea](PRODUCT.md#proposed-next-features). | Creator |
-| Which collection do the friends have? The catalog is 2025–26 and the league is in 2026–27. | Creator |
+| Which updates and special cards count toward completing MegaCracks and Liga Este 2026–27? | Creator |
 | Do the TheSportsDB terms allow the public release? | Supervising adult |
 | Which GitHub no-reply address and Vercel account? | Supervising adult |
 
@@ -33,6 +33,8 @@ _Last updated 2026-12-25_
 - The first push of `feature/local-prototype` reached `dd4bb7c`. Open a pull request into `main` to run Checks. The workflow uses `actions/checkout@v7` to support the remote's object format. Once `ci` has reported, require pull requests and that check as described in the [repository requirements](ARCHITECTURE.md#confirmed-quality-and-repository-requirements).
 
 ## Completed
+
+- Prepared the [static export](ARCHITECTURE.md#static-release) with shared deployment headers and a local server. [D34](DECISIONS.md#release-and-season-priorities) records the current-season backlog. The new catalogs still need review and implementation.
 
 - Implemented [D33](DECISIONS.md#draft-recovery) on `feature/local-prototype` in the SHA-256 checkout.
 
@@ -67,6 +69,8 @@ _Last updated 2026-12-25_
 - Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. Linux CI results and main protection are pending.
 
 ## Validation
+
+- **2026-12-26, static export.** On local Node 26.4.0, lint, strict types, 76 unit tests, production export, portable preview and all 38 Playwright tests passed with three workers. Verified exported asset delivery, restricted file access, response headers, fixture requests with a simulated provider and mobile layouts. Hosted HTTPS, rollback and physical iPhone checks are pending.
 
 - **2026-12-25, draft recovery.** Lint, strict types, 76 unit tests, production build, portable preview and 37 Playwright cases passed in a local copy based on the SHA-256 branch. Inspected the restored patio list in mobile Chromium. The first run used an outdated button name in the new test. Fixed the singular label and assertion, then reran the full browser suite. Physical iPhone checks are pending.
 

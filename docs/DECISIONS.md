@@ -105,6 +105,10 @@ The team chose IndexedDB because the same transaction can guard the last copy, r
 
 **D33 · 2026-12-25 · Requested in the development plan, implemented by Codex.** Resume pack entries, trade selections and the patio list after reload. This supersedes the reset on reload or album switch in AC18. Use tab-local session storage so two tabs can edit separate drafts for the same album. Closing the tab can end recovery. Inventory still requires an explicit save. See [draft storage](ARCHITECTURE.md#pack-drafts).
 
+## Release and season priorities
+
+**D34 · Requested · 2026-12-26 · Product direction.** Prepare the static release before profile management. Follow with MegaCracks and Liga Este for 2026–27 so collectors can use the current season. Add Adrenalyn XL 2026–27 when published and verified. Keep each edition independent to preserve the existing Adrenalyn XL 2025–26 inventories. This updates the work order in the [plan](IMPLEMENTATION_PLAN.md#next-work). Publication remains subject to D6 and D28.
+
 ## Proposed
 
 ### P4 Accounts, if the trial justifies them

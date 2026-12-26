@@ -111,6 +111,15 @@ The final undo targets `x7b` in A / X even though B saved more recently. A looku
 - The final job named `ci` must fail when a required check fails. After the first result, protect main with required pull requests and `ci`. Avoid a mandatory second reviewer for a solo maintainer.
 - Document install, run, test and limitations in README.md with the prototype. Report actual results, skipped checks and manual testing separately.
 
+## Static release
+
+Next.js exports the application to `out/`. The local server and Playwright use the output directory and headers in [vercel.json](../vercel.json). The [Vercel configuration](https://vercel.com/docs/project-configuration/vercel-json) selects a static build with `npm ci` and `npm run build`. Only the exported files are public. The document allows the inline bootstrap and local scripts and styles used by Next.js. The sole external connection is the fixture provider. Review its [API terms](https://www.thesportsdb.com/docs_api_guide.php) before release.
+
+1. Require green CI, authorization for the Vercel project and explicit approval for deployment. Use Node 26.x, the repository root and the static output settings. Check the build log and deployed commit.
+2. On the HTTPS preview use synthetic data. Check the headers on the page and scripts, open **Cambiar**, save a pack, reload, undo and exercise [backup recovery](../README.md#back-up-a-collection). Check the phone keyboard and fixture requests. Verify that private files return 404.
+3. Before moving a collection, export it at the old address. Each origin has independent storage. After approval, release the tested main revision and restore on the final address. Compare totals before retiring the old shortcut.
+4. Record the known-good deployment before each update. On failure, point production back to that deployment and check the same URL again. On a first release with no predecessor, withdraw the failing deployment. A code rollback cannot restore device data. Keep the backup and verify storage compatibility before restoring an album.
+
 ## Confirmed direction for later phases
 
 [D28](DECISIONS.md#backup-and-early-release) makes accounts and cloud persistence conditional on the trial with friends, and [P4](DECISIONS.md#p4-accounts-if-the-trial-justifies-them) proposes changes to the design below. These are future requirements. Provisioning, paid services and deployments require their own authorization.

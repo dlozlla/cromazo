@@ -35,6 +35,8 @@ Quantity is the source of truth. For each nonnegative integer quantity, zero mea
 
 ## Catalog reference
 
+**Planned after release preparation · [D34](DECISIONS.md#release-and-season-priorities).** Offer separate MegaCracks 2026–27 and Liga Este 2026–27 albums, followed by Adrenalyn XL 2026–27 when available. Show the collection name and season in the picker. Each has its own completion rules, quantities, drafts, undo and backups. Test the same number in each album and reject cross-edition restores.
+
 **Confirmed · [D25](DECISIONS.md#season-completion).** Adrenalyn XL LaLiga 2025–26 starts empty in both profiles. The goal includes the 478 initial cards and all 92 Plus cards, including 48 BIS transfers. The 20 stadium BIS cards are optional. Show 569 of 570 as 99.8% and 570 as 100%. The Spanish UI uses a decimal comma.
 
 **Tengo** includes owned extras. **Me faltan** only lists unowned goal cards. The progress bar and team totals count distinct goal cards. Show optional cards under **Todos** and allow normal quantity edits, packs and trades. Preserve saved goals across later updates unless the collector chooses a change. See [coverage and source review](CATALOG.md).
