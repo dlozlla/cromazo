@@ -12,6 +12,7 @@ test("can reach the last of 500 cards and switch teams without losing taps", asy
       import {createRoot} from "react-dom/client";
       import {useState} from "react";
       import {Pack} from "./components/Pack";
+      import {useSections} from "./components/SeasonPicker";
       import {emptyPack} from "./domain/pack";
       import {catalogs} from "./adapters/catalogs";
       const cards = Array.from({length:500},(_,i)=>({
@@ -22,7 +23,8 @@ test("can reach the last of 500 cards and switch teams without losing taps", asy
       const album={quantities:{},goal:catalog.goal,undo:{},revision:0,catalogVersion:catalog.version};
       function Trial(){
         const [pack,setPack]=useState({...emptyPack,grid:true});
-        return <Pack scope={{catalog,profile:"Verde"}} album={album} busy={false} pack={pack} setPack={setPack} save={async()=>false}/>;
+        const sections=useSections(cards,()=>{});
+        return <Pack sections={sections} scope={{catalog,profile:"Verde"}} album={album} busy={false} pack={pack} setPack={setPack} save={async()=>false}/>;
       }
       createRoot(document.querySelector("main")).render(<Trial/>);
     `,

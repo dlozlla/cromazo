@@ -1,4 +1,3 @@
-import { useSections } from "./SeasonPicker";
 import { TeamBadge } from "./TeamBadge";
 import { Backup } from "./Backup";
 import { useState } from "react";
@@ -49,7 +48,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
     counts = album.quantities;
   const progress = stats(album.goal, counts);
   const goalIds = new Set(album.goal);
-  const { visible, picker } = useSections(cards);
+  const { visible, picker } = props.sections;
   const results = browse(visible, counts, { ...query, goal: goalIds });
   const groups = ["series", "category"] as const;
   const filtered = groups.some((k) => query[k]) || query.special;
@@ -297,7 +296,10 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
             >
               Especiales
             </button>
-            <button onClick={() => setQuery({ filter: "Todos", text: "" })}>
+            <button onClick={() => {
+              props.sections.reset();
+              setQuery({ filter: "Todos", text: "" });
+            }}>
               Limpiar filtros
             </button>
           </div>

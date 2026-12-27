@@ -59,7 +59,8 @@ export function Trade(
   const [review, setReview] = useState(false);
   const counts = album.quantities;
   const goal = new Set(album.goal);
-  const cards = browse(catalog.cards, counts, {
+  const { visible, picker } = props.sections;
+  const cards = browse(visible, counts, {
     goal,
     filter,
     text,
@@ -98,6 +99,7 @@ export function Trade(
       reset();
   }
   function chooseSpareCards() {
+    props.sections.reset();
     search("");
     setMin("");
     setMax("");
@@ -266,7 +268,7 @@ export function Trade(
         <ChevronRight size={20} />
       </button>
       <div className="row gap">
-        <SearchBox value={text} onChange={search} numeric />
+        <SearchBox value={text} onChange={search} numeric={!picker} />
         <button
           className="square tools"
           aria-label="Rango"
@@ -305,6 +307,7 @@ export function Trade(
           </label>
         </div>
       )}
+      {picker}
       <div className="tabs">
         {(["Todos", "Me faltan", "Repes"] as Filter[]).map((f) => (
           <button

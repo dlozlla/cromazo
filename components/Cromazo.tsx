@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { catalogs, laLiga } from "../adapters/catalogs";
 import { clearDrafts, loadDrafts, storeDrafts } from "../adapters/drafts";
+import { useSections } from "./SeasonPicker";
 import { Profiles } from "./Profiles";
 import { initialProfiles, type Profile, type ProfileChange } from "../domain/profiles";
 import { localRepository, profileList } from "../adapters/indexed-db";
@@ -239,13 +240,20 @@ function Session({
   const [attempt, retry] = useState(0);
   const lock = useRef(false);
   const { profile, catalog } = scope;
+  // One selection per album session. Clear only the answer for the old section.
+  const sections = useSections(catalog.cards, () => {
+    setPatio(previous => ({ ...previous, heard: undefined, code: "" }));
+  });
   useEffect(() => {
     let active = true;
     repository.load({ profile, catalog }).then(
       (a) => {
         if (!active) return;
         const drafts = loadDrafts({ profile, catalog }, a);
-        setPack(drafts.pack);
+        const { pack } = drafts;
+        setPack(catalog.cards.some(card => card.group) && !pack.raw && !pack.number
+          ? { ...pack, grid: true }
+          : pack);
         setBasket(drafts.basket);
         setPatio(drafts.patio);
         setAlbum(a);
@@ -318,6 +326,7 @@ function Session({
       {album && settingUp && (
         <div hidden={screen !== 0}>
           <Setup
+            sections={sections}
             scope={scope}
             album={album}
             busy={busy}
@@ -332,6 +341,7 @@ function Session({
       {album
         ? (!settingUp || screen !== 0) && (
             <View
+              sections={sections}
               scope={scope}
               favorites={repository.favorites}
               album={album}

@@ -27,7 +27,7 @@ Follow the [mobile interaction checks](DESIGN.md#interaction-checks).
 
 **Liga Este.** Enter cards in pack order using team and number buttons or paste one team per line. Switching teams keeps previous choices. Patio mode holds the current team until changed. Plain numbers without team context still require explicit disambiguation.
 
-**MegaCracks.** The setup and pack grids start with the main collection. Switch between main cards, Power parallels, BIS updates, special editions, autographs and indexes without losing selections. All six groups contribute to the same album.
+**MegaCracks.** Album, setup, pack grid, trade and patio share one section selector. Start on **Todas las secciones**. A fresh pack opens in grid mode. Number lists and reviews span all sections. Show all sections again when handing off to **Puedo dar** so spares remain visible. Switch between main cards, Power parallels, BIS updates, special editions, autographs and indexes without losing selections. All six groups contribute to the same album.
 
 ## Counting rules
 

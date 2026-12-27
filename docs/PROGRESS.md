@@ -31,6 +31,8 @@ _Last updated 2026-12-27_
 
 ## Completed
 
+- PR #2 on `feature/pack-and-patio` now shares a [MegaCracks dropdown](DECISIONS.md#shared-megacracks-section) across the album, setup, new pack grid, trade and patio. Try **Autógrafos** across screens on an iPhone. The full pack remains in review after changing sections.
+
 - PR #2 follow-up on `feature/pack-and-patio` ([D38](DECISIONS.md#team-entry-and-checklist-sections)). Try Liga Este → **Por equipo** with RMA 1 and BAR 1. Repeat in **Modo patio**. Check MegaCracks → **Cuadrícula** with a base card, parallel and autograph. No migration or goal changes.
 
 - [D35](DECISIONS.md#pack-lists-and-patio-handover) adds space-separated pack entry and guides patio users through **Puedo dar** before review. Try both on a phone, including a profile with no spares.
@@ -70,6 +72,8 @@ _Last updated 2026-12-27_
 - Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. GitHub reported both verify and ci successful on PR #1 at `59f576a`. The required check passed and GitHub reported the PR mergeable after protection was enabled.
 
 ## Validation
+
+- **2026-12-27, D39.** Lint, strict types, 83 unit tests, production build, portable preview and all 44 Playwright cases passed locally after wiring the isolated 500-card fixture to the shared selector. Inspected the mobile pack grid. Confirmed 40 autograph slots across views and retention of drafts and trade selections. Physical iPhone checks remain pending.
 
 - **2026-12-27, D38.** All 83 unit and 43 browser cases passed locally, along with lint, strict types, static export and portable preview. Checked team switching, pending BIS numbers, mixed lists, reload, separate team verdicts and preserving a pack across MegaCracks sections. Inspected Chromium at mobile widths. Physical iPhone and printed reference checks are pending.
 

@@ -68,6 +68,8 @@ Status on 2026-12-27. Done since the first commit are the last-profile memory, r
 
 - [x] [Team entry and checklist sections](DECISIONS.md#team-entry-and-checklist-sections). Try a mixed pack in physical order and verify legibility on a phone.
 
+- [x] [Shared MegaCracks dropdown](DECISIONS.md#shared-megacracks-section) with the same options and selection across views.
+
 ### Trial with friends
 
 - [ ] Watch two or three friends use it. Record what they use and where they hesitate.

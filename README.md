@@ -56,7 +56,7 @@ Open **Mi colección → Más opciones → Copia de seguridad**. Use **Guardar a
 
 Open **Cambiar → Modo patio**. Type each number a friend reads aloud and tap **Siguiente**. A missing card turns the screen green and joins **Me sirven**. **Elegir qué doy** moves the list to **Recibo** and opens **Puedo dar**. Tap **Doy** on the spares you want to offer and review both totals. If there are no available spares, **Revisar cambio** opens the review directly. For a gift, leave one side of the trade empty and choose **Es un regalo**.
 
-In Liga Este, tap **Abrir sobre → Por equipo → RMA → 1**, then **BAR → 1**. Alternatively paste `Real Madrid 1 4 7 BIS` and `Barcelona 1 3` on separate lines. Review before saving. In **Modo patio**, tap **Cambiar equipo** to move on. For MegaCracks, use **Cuadrícula → Sección** to find parallels and special cards.
+In Liga Este, tap **Abrir sobre → Por equipo → RMA → 1**, then **BAR → 1**. Alternatively paste `Real Madrid 1 4 7 BIS` and `Barcelona 1 3` on separate lines. Review before saving. In **Modo patio**, tap **Cambiar equipo** to move on. In MegaCracks choose **Sección → Autógrafos** in **Mi colección**. Open **Abrir sobre** to see the same section in the grid. Pick **Todas las secciones** to browse the full album.
 
 ## Verify
 

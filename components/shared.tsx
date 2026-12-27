@@ -16,7 +16,9 @@ import {
 } from "../domain/catalog";
 import type { Album, Command, Change } from "../domain/inventory";
 import type { Scope } from "../application/repository";
+import type { useSections } from "./SeasonPicker";
 export type ScreenProps = {
+  sections: ReturnType<typeof useSections>;
   scope: Scope;
   album: Album;
   busy: boolean;

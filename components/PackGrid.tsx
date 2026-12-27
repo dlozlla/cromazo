@@ -1,5 +1,6 @@
 import { cardLabel } from "../domain/catalog";
-import { SlotLabel, useSections } from "./SeasonPicker";
+import type { ScreenProps } from "./shared";
+import { SlotLabel } from "./SeasonPicker";
 import { TeamBadge } from "./TeamBadge";
 import {
   ArrowLeft,
@@ -15,6 +16,7 @@ import type { Entry } from "../domain/inventory";
 import { packSummary } from "../domain/pack";
 
 type Props = {
+  sections: ScreenProps["sections"];
   team: string;
   chooseTeam: (team: string) => void;
   cards: Card[];
@@ -31,6 +33,7 @@ type Props = {
 };
 
 export function PackGrid({
+  sections: { visible, picker },
   cards,
   team,
   chooseTeam,
@@ -47,7 +50,6 @@ export function PackGrid({
 }: Props) {
   const { groups, fresh, repeats, unresolved } = packSummary(entries);
   const last = entries.at(-1);
-  const { visible, picker } = useSections(cards, team ? "" : "Colección principal", () => chooseTeam(""));
   const squads = groupByTeam(visible);
   return (
     <>
@@ -131,23 +133,23 @@ export function PackGrid({
             <p className="hint">
               Toca cada número tantas veces como te haya salido.
             </p>
-            {picker}
-            <div className="row gap pack-tools">
-              <select
-                aria-label="Equipo de los sobres"
-                value={team}
-                onChange={(event) => {
-                  const section = event.currentTarget.closest(".pack-teams");
-                  if (section && section.getBoundingClientRect().top < 0)
-                    section.scrollIntoView();
-                  chooseTeam(event.target.value);
-                }}
-              >
-                <option value="">{cards[0]?.section ? "Todos los grupos" : "Todos los equipos"}</option>
-                {squads.map(([name]) => (
-                  <option key={name}>{name}</option>
-                ))}
-              </select>
+            <div className="row gap pack-tools" onChange={event => {
+              const section = event.currentTarget.closest(".pack-teams");
+              if (section && section.getBoundingClientRect().top < 0)
+                section.scrollIntoView();
+            }}>
+              {picker ?? (
+                <select
+                  aria-label="Equipo de los sobres"
+                  value={team}
+                  onChange={event => chooseTeam(event.target.value)}
+                >
+                  <option value="">{cards[0]?.section ? "Todos los grupos" : "Todos los equipos"}</option>
+                  {squads.map(([name]) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              )}
               <button
                 className="link"
                 aria-label="Quitar último"
@@ -161,7 +163,7 @@ export function PackGrid({
               </button>
             </div>
             {squads
-              .filter(([name]) => !team || name === team)
+              .filter(([name]) => picker || !team || name === team)
               .map(([name, squad]) => {
                 const total = squad.reduce(
                   (count, card) => count + (groups.get(card.id)?.count ?? 0),

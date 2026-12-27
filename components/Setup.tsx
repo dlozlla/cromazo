@@ -1,5 +1,5 @@
 import { cardLabel } from "../domain/catalog";
-import { SlotLabel, useSections } from "./SeasonPicker";
+import { SlotLabel } from "./SeasonPicker";
 import { TeamBadge } from "./TeamBadge";
 import { useState } from "react";
 import {
@@ -22,6 +22,7 @@ type Step = (typeof stages)[number];
 
 export function Setup({
   scope,
+  sections: { visible, picker },
   album,
   busy,
   save,
@@ -31,7 +32,6 @@ export function Setup({
   const [draft, setDraft] = useState<SetupDraft>({});
   const [reviewRevision, setReviewRevision] = useState(album.revision);
   const { cards } = scope.catalog;
-  const { visible, picker } = useSections(cards, "Colección principal");
   const current = album.quantities;
   const { selected, quantities, updates, invalid, valid, total, spare } =
     setupPreview(cards, current, draft);

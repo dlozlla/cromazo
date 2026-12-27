@@ -1169,6 +1169,16 @@ nav button {
   color: #0935bf;
   font-weight: bold;
 }
+.pack-tools .section-picker {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.pack-tools .section-picker select {
+  min-height: 44px;
+  padding-inline: 8px;
+  margin-top: 4px;
+}
 .pack-tools .link {
   width: 120px;
   flex-shrink: 0;

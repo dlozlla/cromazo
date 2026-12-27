@@ -108,6 +108,7 @@ export function Pack(
       )}
       {grid || review ? (
         <PackGrid
+          sections={props.sections}
           team={pack.team}
           chooseTeam={(team) => setPack({ ...pack, team })}
           cards={catalog.cards}
@@ -175,6 +176,7 @@ export function Pack(
             />
           </label>
           <p className="hint">
+            {props.sections.picker && "La lista admite cromos de todas las secciones. "}
             {byTeam ? "Una línea por equipo. Por ejemplo, Real Madrid 1 4 o BAR 1 3. Para series especiales, usa la cuadrícula."
               : "Separa los números con espacios, comas o saltos de línea. Puedes repetir cromos."}
           </p>

@@ -43,17 +43,22 @@ export function ClubPicker({ cards, club, choose, tap, compact, counts = {} }: {
   );
 }
 
-export function useSections(cards: Card[], initial = "", onChange?: () => void) {
-  const [section, setSection] = useState(initial);
+export function useSections(cards: Card[], onChange: () => void) {
+  const [section, setSection] = useState("");
+  function choose(value: string) {
+    if (section === value) return;
+    setSection(value);
+    onChange();
+  }
   const groups = [...new Set(cards.map(c => c.group).filter(Boolean))];
   const visible = groups.length && section ? cards.filter(c => c.group === section) : cards;
   const picker = groups.length ? (
     <label className="section-picker">Sección
-      <select value={section} onChange={event => { setSection(event.target.value); onChange?.(); }}>
+      <select value={section} onChange={event => choose(event.target.value)}>
         <option value="">Todas las secciones</option>
         {groups.map(name => <option key={name}>{name}</option>)}
       </select>
     </label>
   ) : null;
-  return { visible, picker };
+  return { visible, picker, reset: () => choose("") };
 }

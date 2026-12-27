@@ -101,7 +101,9 @@ test("keeps the complete pack when switching MegaCracks sections", async ({ page
   await click("Abrir sobre");
   await click("Cuadrícula");
   const section = page.getByRole("combobox", { name: "Sección", exact: true });
-  await expect(section).toHaveValue("Colección principal");
+  await expect(section).toHaveValue("");
+  await expect(page.getByLabel("Equipo de los sobres")).toHaveCount(0);
+  await section.selectOption("Colección principal");
   await click("Añadir al lote 1 · Élite · Pablo Barrios");
   await section.selectOption("Paralelas Power");
   await click("Añadir al lote 1P · Élite Power · Pablo Barrios");
@@ -110,4 +112,50 @@ test("keeps the complete pack when switching MegaCracks sections", async ({ page
   await page.screenshot({ path: "test-results/mega-groups.png" });
   await click("Revisar sobres");
   await expect(page.locator("article")).toHaveCount(2);
+});
+
+test("shares a single MegaCracks section across album, setup, pack, trade and patio", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const click = (name: string) => page.getByRole("button", { name, exact: true }).click();
+  const section = page.getByRole("combobox", { name: "Sección", exact: true });
+  await page.goto("/");
+  await expect(page.locator(".meter-label")).toBeVisible();
+  await page.getByLabel("Mis colecciones").selectOption("mgk-es-2627");
+  await expect(section).toHaveValue("");
+  const names = await section.locator("option").allTextContents();
+  expect(names).toHaveLength(7);
+  async function check(value: string) {
+    await expect(section).toHaveValue(value);
+    await expect(section.locator("option")).toHaveText(names);
+    await expect(page.getByRole("button", { name: "Cambiar", exact: true })).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await section.selectOption("Autógrafos");
+  await expect(page.locator("article")).toHaveCount(40);
+  await click("Añadir mi colección");
+  await check("Autógrafos");
+  await expect(page.locator(".slot-grid button")).toHaveCount(40);
+  await click("Cancelar");
+  await click("Abrir sobre");
+  await check("Autógrafos");
+  await expect(page.locator(".slot-grid button")).toHaveCount(40);
+  await section.selectOption("Paralelas Power");
+  await click("Añadir al lote 1P · Élite Power · Pablo Barrios");
+  await click("Cambiar");
+  await check("Paralelas Power");
+  await expect(page.locator("article")).toHaveCount(85);
+  await click("Modo patio");
+  await check("Paralelas Power");
+  await page.getByLabel("Número que dice tu amigo").fill("1");
+  await click("Siguiente");
+  await expect(page.locator(".verdict")).toContainText("1P");
+  await section.selectOption("Colección principal");
+  await expect(page.locator(".wanted button")).toHaveCount(1);
+  await click("Mi colección");
+  await check("Colección principal");
+  await expect(page.locator("article")).toHaveCount(525);
+  await click("Abrir sobre");
+  await check("Colección principal");
+  await click("Revisar sobres");
+  await expect(page.locator("article")).toContainText("1P");
 });

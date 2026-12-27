@@ -1,4 +1,4 @@
-import { ClubPicker, useSections } from "./SeasonPicker";
+import { ClubPicker } from "./SeasonPicker";
 import { cardLabel } from "../domain/catalog";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { ArrowLeft, ArrowRight, Megaphone, X } from "lucide-react";
@@ -9,6 +9,7 @@ import type { ScreenProps } from "./shared";
 
 export function PatioMode({
   scope: { catalog },
+  sections: { visible, picker },
   album,
   patio,
   setPatio,
@@ -24,9 +25,6 @@ export function PatioMode({
 }) {
   const [number, setNumber] = useState("");
   const [club, setClub] = useState<string>();
-  const { visible, picker } = useSections(catalog.cards, "", () => {
-    setPatio({ ...patio, heard: undefined, code: "" });
-  });
   const pool = club ? visible.filter(c => c.club === club) : visible;
   const input = useRef<HTMLInputElement>(null);
   const counts = album.quantities;
@@ -127,7 +125,7 @@ export function PatioMode({
         <div className="search flex items-center">
           <input
             ref={input}
-            autoFocus={!catalog.cards.some(c => c.club)}
+            autoFocus={!picker && !catalog.cards.some(c => c.club)}
             aria-label="Número que dice tu amigo"
             inputMode={picker || club ? "text" : "numeric"}
             enterKeyHint="next"
