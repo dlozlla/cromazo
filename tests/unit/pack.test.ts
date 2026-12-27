@@ -24,6 +24,14 @@ const resolve = (pack: PackDraft) =>
   preview(cards, initial.quantities, packCodes(pack), pack.choices).entries;
 
 describe("multi-pack grid", () => {
+  it("accepts mixed separators and keeps spaced BIS variants together", () => {
+    const raw = " 474   7 BIS, 473\n7bis\t7  bis 474 ";
+    expect(resolve({ ...emptyPack, raw }).map((entry) => entry.card?.id))
+      .toEqual(["mba", "gar", "vin", "gar", "gar", "mba"]);
+    expect(packCodes({ ...emptyPack, raw: "7, BIS 7\nBIS" }))
+      .toEqual(["7", "BIS", "7", "BIS"]);
+  });
+
   it("counts 60 taps, commits one batch, then undoes all ten packs", () => {
     let pack = emptyPack;
     for (let i = 0; i < 60; i++)

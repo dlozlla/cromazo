@@ -1169,6 +1169,16 @@ nav button {
   color: #0935bf;
   font-weight: bold;
 }
+.pack-tools .section-picker {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.pack-tools .section-picker select {
+  min-height: 44px;
+  padding-inline: 8px;
+  margin-top: 4px;
+}
 .pack-tools .link {
   width: 120px;
   flex-shrink: 0;
@@ -1458,4 +1468,164 @@ main:has(.patio[data-verdict="missing"]) :is(.demo, .hint) {
   background: white;
   color: var(--ink);
   font-size: 16px;
+}
+
+.profile {
+  max-width: 42%;
+}
+.profile .alias {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profiles strong, .profiles h2 {
+  overflow-wrap: anywhere;
+}
+.profile-item strong {
+  flex: 1;
+}
+.profiles .primary, .profiles .danger {
+  width: 100%;
+  margin-top: 12px;
+}
+.profiles .danger {
+  color: white;
+  background: #b91c32;
+}
+.profiles form .row button {
+  flex: 1;
+  margin-top: 12px;
+}
+.profile-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+.profile-icons button {
+  padding: 0;
+  font-size: 23px;
+  background: #edf2ff;
+}
+.profile-icons button[aria-pressed=true] {
+  outline: 3px solid var(--blue);
+}
+.number[data-long=true] {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.slot-grid button, .pack-grid button {
+  overflow-wrap: anywhere;
+  height: auto;
+}
+.slot-grid span small, .pack-grid strong small {
+  display: block;
+  font-size: 13px;
+}
+.profiles label {
+  display: block;
+  font-weight: 700;
+}
+.profiles input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid #879ac2;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.profile-icons button {
+  border-radius: 12px;
+  min-height: 46px;
+}
+.club-picker, .section-picker {
+  display: block;
+  margin: 10px 0 14px;
+  font-weight: 700;
+}
+.section-picker select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  min-height: 46px;
+  background: white;
+  border: 1px solid #bdcef3;
+  border-radius: 12px;
+}
+.club-keys {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+.club-keys button {
+  min-height: 44px;
+  padding: 2px;
+  background: #eaf0ff;
+  color: #142a69;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.club-keys button[aria-pressed=true] {
+  background: var(--blue);
+  color: white;
+}
+.club-keys.digits button {
+  flex-direction: column;
+  line-height: 1.1;
+  background: white;
+  border: 1px solid #bdcef3;
+}
+.club-keys.digits button.marked {
+  background: #d3faf1;
+  border-color: #16846d;
+  color: #075c51;
+}
+.patio[data-club] {
+  gap: 6px;
+}
+.patio[data-club] .club-picker {
+  margin: 0;
+}
+.patio[data-club] .verdict {
+  position: sticky;
+  top: 4px;
+  z-index: 1;
+}
+.patio[data-club] .verdict-card {
+  min-height: 78px;
+  padding: 8px;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+}
+.patio[data-club] .verdict-card b {
+  grid-row: span 2;
+  font-size: 26px;
+}
+.patio[data-club] .verdict-card strong {
+  font-size: 21px;
+}
+.patio[data-club] .verdict-card span:only-child {
+  grid-column: span 2;
+}
+.patio[data-club] .digits button {
+  scroll-margin-block: 95px 150px;
+}
+.patio[data-verdict="missing"] .actions {
+  background: #5fe08f;
+}
+.slot-grid:has(.named-slot) {
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+}
+.slot-grid button .named-slot {
+  color: var(--ink);
+  font-size: 15px;
+}
+.named-slot small {
+  margin-top: 4px;
+  color: var(--muted);
 }

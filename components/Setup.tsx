@@ -1,3 +1,5 @@
+import { cardLabel } from "../domain/catalog";
+import { SlotLabel } from "./SeasonPicker";
 import { TeamBadge } from "./TeamBadge";
 import { useState } from "react";
 import {
@@ -20,6 +22,7 @@ type Step = (typeof stages)[number];
 
 export function Setup({
   scope,
+  sections: { visible, picker },
   album,
   busy,
   save,
@@ -93,7 +96,8 @@ export function Setup({
             {selected.some((c) => current[c.id] > 0) &&
               "Los del candado ya estaban guardados."}
           </p>
-          {groupByTeam(cards).map(([team, squad]) => (
+          {picker}
+          {groupByTeam(visible).map(([team, squad]) => (
             <section className="squad" key={team}>
               <div className="row">
                 <h2 className="team-name">
@@ -110,7 +114,9 @@ export function Setup({
                 </strong>
               </div>
               <div className="slot-grid">
-                {squad.map(({ id, code, name }) => {
+                {squad.map((card) => {
+                  const { id, code } = card;
+                  const name = cardLabel(card);
                   const saved = current[id] > 0;
                   const marked = saved || Object.hasOwn(draft, id);
                   return (
@@ -121,7 +127,7 @@ export function Setup({
                       aria-pressed={marked}
                       onClick={() => toggle(id)}
                     >
-                      {code}
+                      <span><SlotLabel card={card} /></span>
                       {saved ? (
                         <LockKeyhole size={13} />
                       ) : (
@@ -142,7 +148,9 @@ export function Setup({
             la del álbum. Si no tienes repes, deja el 0.
           </p>
           <div className="list">
-            {selected.map(({ id, code, name }, i) => {
+            {selected.map((card, i) => {
+              const { id, code } = card;
+              const name = cardLabel(card);
               const raw = draft[id] ?? String(extras(current[id] ?? 0));
               const bad = invalid.has(id);
               const set = (value: string) =>
@@ -216,19 +224,19 @@ export function Setup({
             </p>
           )}
           <div className="list">
-            {changed.map(({ id, code, name }) => (
-              <div key={id} className="card setup-review">
+            {changed.map((card) => (
+              <div key={card.id} className="card setup-review">
                 <div className="info min-w-0 flex-1">
                   <strong>
-                    {code} · {name}
+                    {card.code} · {cardLabel(card)}
                   </strong>
                   <span className="status owned">
-                    1 en el álbum · {extras(quantities[id])}{" "}
-                    {quantities[id] === 2 ? "repe" : "repes"}
+                    1 en el álbum · {extras(quantities[card.id])}{" "}
+                    {quantities[card.id] === 2 ? "repe" : "repes"}
                   </span>
                 </div>
                 <b>
-                  {current[id] ?? 0} → {quantities[id]}
+                  {current[card.id] ?? 0} → {quantities[card.id]}
                 </b>
               </div>
             ))}

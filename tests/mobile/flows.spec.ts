@@ -85,7 +85,7 @@ for (const width of [375, 390]) {
 }
 test("previews and undoes a complete pack after reload", async ({ page }) => {
   await click(page, "Abrir sobre");
-  await page.locator("textarea").fill("474, 473\n474");
+  await page.locator("textarea").fill("474 473,\n474");
   await expect(page.locator(".pack-entry span")).toHaveText([
     "Nuevo",
     "Repe",

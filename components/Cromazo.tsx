@@ -7,13 +7,15 @@ import {
   ChevronDown,
   Layers,
   PackageOpen,
-  UserRound,
   X,
   HardDrive,
 } from "lucide-react";
-import { catalogs, laLiga, profileName, profiles } from "../adapters/catalogs";
-import { loadDrafts, storeDrafts } from "../adapters/drafts";
-import { localRepository } from "../adapters/indexed-db";
+import { catalogs, laLiga } from "../adapters/catalogs";
+import { clearDrafts, loadDrafts, storeDrafts } from "../adapters/drafts";
+import { useSections } from "./SeasonPicker";
+import { Profiles } from "./Profiles";
+import { initialProfiles, type Profile, type ProfileChange } from "../domain/profiles";
+import { localRepository, profileList } from "../adapters/indexed-db";
 import { operationId } from "../application/operation-id";
 import { Conflict, type Scope } from "../application/repository";
 import type { Album, Command } from "../domain/inventory";
@@ -63,7 +65,7 @@ function preferredProfile() {
     } catch {
       // Use the first profile when preferences cannot be read.
     }
-    lastProfile = profiles.some((p) => p.id === id) ? id! : profiles[0].id;
+    lastProfile = id ?? initialProfiles[0].id;
   }
   return lastProfile;
 }
@@ -76,11 +78,51 @@ export function Cromazo({ logo }: { logo: string }) {
   const rememberedProfile = useSyncExternalStore(
     subscribe,
     preferredProfile,
-    () => profiles[0].id,
+    () => initialProfiles[0].id,
   );
+  const [profiles, setProfiles] = useState<Profile[]>();
+  const [profileError, setProfileError] = useState(false);
   const [chosenProfile, setProfile] = useState<string>(),
     [selected, setCatalog] = useState<typeof laLiga>();
-  const profile = chosenProfile ?? rememberedProfile;
+  useEffect(() => {
+    let active = true;
+    const channel = typeof BroadcastChannel === "function"
+      ? new BroadcastChannel("cromazo.profiles") : undefined;
+    function refresh() {
+      profileList().then((items) => {
+        if (active) {
+          setProfiles(items);
+          setProfileError(false);
+        }
+      }, () => { if (active) setProfileError(true); });
+    }
+    refresh();
+    if (channel) channel.onmessage = refresh;
+    window.addEventListener("focus", refresh);
+    return () => {
+      active = false;
+      channel?.close();
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  const available = profiles ?? initialProfiles;
+  const active = available.find((p) => p.id === (chosenProfile ?? rememberedProfile)) ?? available[0];
+  const profile = active.id;
+  async function saveProfile(change: ProfileChange) {
+    const next = await profileList(change);
+    setProfiles(next);
+    if (change.kind === "add") chooseProfile(change.profile.id);
+    if (change.kind === "delete") {
+      if (change.previous.id === profile) chooseProfile(next[0].id);
+      for (const catalog of catalogs)
+        clearDrafts({ profile: change.previous.id, catalog });
+    }
+    if (typeof BroadcastChannel === "function") {
+      const channel = new BroadcastChannel("cromazo.profiles");
+      channel.postMessage("refresh");
+      channel.close();
+    }
+  }
   function chooseProfile(id: string) {
     setProfile(id);
     try {
@@ -113,23 +155,8 @@ export function Cromazo({ logo }: { logo: string }) {
             <img width="58" height="58" src={logo} alt="" />
             <span>Cromazo</span>
           </div>
-          <label className="profile">
-            <UserRound size={17} />
-            {profileName(profile)}
-            <ChevronDown size={16} />
-            <select
-              aria-label="Perfil"
-              value={profile}
-              disabled={busy}
-              onChange={(e) => chooseProfile(e.target.value)}
-            >
-              {profiles.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Profiles profiles={available} active={active} busy={busy || !profiles}
+            choose={chooseProfile} save={saveProfile} />
         </div>
         <label className="catalog">
           <Layers size={17} />
@@ -139,7 +166,7 @@ export function Cromazo({ logo }: { logo: string }) {
               ? "Muestra · 7"
               : catalog.sample
                 ? "Liga de prueba"
-                : "LaLiga 25/26"}
+                : catalog === laLiga ? "LaLiga 25/26" : catalog.title + " 26/27"}
           </strong>
           <ChevronDown size={16} />
           <select
@@ -148,7 +175,7 @@ export function Cromazo({ logo }: { logo: string }) {
             disabled={busy}
             onChange={(e) => chooseCatalog(e.target.value)}
           >
-            {[laLiga, ...catalogs.filter((c) => c !== laLiga)].map((c) => (
+            {[...catalogs.filter((c) => !c.sample), ...catalogs.filter((c) => c.sample)].map((c) => (
               <option key={c.id} value={c.id}>
                 {c.id === "liga"
                   ? "Muestra · 7 cromos"
@@ -163,13 +190,14 @@ export function Cromazo({ logo }: { logo: string }) {
           <HardDrive size={14} />
           Demo · Guardado en este dispositivo
         </div>
-        <Session
+        {profileError && <p role="alert">No se han podido leer los perfiles. Vuelve a cargar la página.</p>}
+        {profiles && <Session
           key={profile + catalog.id}
-          scope={{ profile, catalog }}
+          scope={{ profile, catalog, alias: active.name }}
           screen={screen}
           busy={busy}
           setBusy={setBusy}
-        />
+        />}
       </main>
       <nav aria-label="Secciones">
         {screens.map(({ label, icon: Icon }, i) => (
@@ -212,13 +240,20 @@ function Session({
   const [attempt, retry] = useState(0);
   const lock = useRef(false);
   const { profile, catalog } = scope;
+  // One selection per album session. Clear only the answer for the old section.
+  const sections = useSections(catalog.cards, () => {
+    setPatio(previous => ({ ...previous, heard: undefined, code: "" }));
+  });
   useEffect(() => {
     let active = true;
     repository.load({ profile, catalog }).then(
       (a) => {
         if (!active) return;
         const drafts = loadDrafts({ profile, catalog }, a);
-        setPack(drafts.pack);
+        const { pack } = drafts;
+        setPack(catalog.cards.some(card => card.group) && !pack.raw && !pack.number
+          ? { ...pack, grid: true }
+          : pack);
         setBasket(drafts.basket);
         setPatio(drafts.patio);
         setAlbum(a);
@@ -291,6 +326,7 @@ function Session({
       {album && settingUp && (
         <div hidden={screen !== 0}>
           <Setup
+            sections={sections}
             scope={scope}
             album={album}
             busy={busy}
@@ -305,6 +341,7 @@ function Session({
       {album
         ? (!settingUp || screen !== 0) && (
             <View
+              sections={sections}
               scope={scope}
               favorites={repository.favorites}
               album={album}

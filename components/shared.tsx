@@ -16,7 +16,9 @@ import {
 } from "../domain/catalog";
 import type { Album, Command, Change } from "../domain/inventory";
 import type { Scope } from "../application/repository";
+import type { useSections } from "./SeasonPicker";
 export type ScreenProps = {
+  sections: ReturnType<typeof useSections>;
   scope: Scope;
   album: Album;
   busy: boolean;
@@ -83,17 +85,18 @@ export function CardInfo({
   const Icon = q === 0 ? CircleDashed : q === 1 ? CircleCheck : Copy;
   return (
     <>
-      <span className="number">
+      <span className="number" data-long={card.code.length > 3 && !card.variant}>
         {card.code.split(" ")[0]}
         {card.variant && <small> {card.variant}</small>}
       </span>
       <div className="info min-w-0 flex-1">
         <strong>{card.name}</strong>
-        {card.release && (
+        {(card.release || card.section) && (
           <small className="card-detail">
             {[
               !card.name.includes(card.team) && card.team,
-              card.series !== "Inicial" &&
+              card.series !== "Equipo" &&
+                card.series !== "Inicial" &&
                 card.series !== "Estadios" &&
                 !card.name.includes(card.series) &&
                 card.series,

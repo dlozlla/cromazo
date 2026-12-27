@@ -9,6 +9,9 @@ export type Card = {
   series: string;
   category: string;
   special: boolean;
+  section?: string;
+  club?: string;
+  group?: string;
   release?: "Inicial" | "Plus" | "Estadios";
 };
 export type Catalog = {
@@ -20,11 +23,16 @@ export type Catalog = {
   goal: string[];
   sample?: boolean;
 };
+export function cardLabel(card: Card) {
+  return card.section ? card.section + " · " + card.name : card.name;
+}
 export function normalize(value: string) {
   return value.trim().toUpperCase().replace(/\s+/g, "");
 }
 export function lookup(cards: Card[], code: string) {
-  const key = normalize(code);
+  const scoped = normalize(code).match(/^([A-Z]{3}):(.+)$/);
+  const key = scoped?.[2] ?? normalize(code);
+  if (scoped) cards = cards.filter(c => c.club === scoped[1]);
   return cards.filter(
     (c) =>
       normalize(c.code) === key ||
@@ -78,7 +86,7 @@ const folded = (v: string) =>
 export function groupByTeam(cards: Card[]) {
   const groups = new Map<string, Card[]>();
   for (const card of cards) {
-    const name = card.team || "Sin equipo";
+    const name = card.section || card.team || "Sin equipo";
     if (!groups.has(name)) groups.set(name, []);
     groups.get(name)!.push(card);
   }

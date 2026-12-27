@@ -36,13 +36,15 @@ Use this matrix to track coverage against the [product scenarios](PRODUCT.md#acc
 | AC24 | Accept one empty side, refuse the last copy and two empty sides. | Cancel and confirm a received gift. Give a spare and undo. |
 | AC25 | Check catalog changes, capped extras, interrupted saves and unavailable storage. | Reload all three drafts, switch profile and collection, then remove a spare and acquire a wanted card before reloading. |
 
-Also inject an aborted write and a failed upgrade. Verify recovery without data loss. Race two tabs on the same revision and verify no silent overwrite. Test identical retries and conflicting payloads for one ID. Exercise both commas and newlines and a stale undo. Run the [mobile checks](DESIGN.md#interaction-checks) at 375 px and 390 × 844. Verify the software keyboard and screen reader manually on a device.
+Also inject an aborted write and a failed upgrade. Verify recovery without data loss. Race two tabs on the same revision and verify no silent overwrite. Test identical retries and conflicting payloads for one ID. Exercise spaces, commas, line breaks and spaced BIS variants and a stale undo. Run the [mobile checks](DESIGN.md#interaction-checks) at 375 px and 390 × 844. Verify the software keyboard and screen reader manually on a device.
 
 ## Next work
 
-Status on 2026-12-26. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
+Status on 2026-12-27. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
 
 ### Before the release
+
+- [x] [Pack lists and patio handover](DECISIONS.md#pack-lists-and-patio-handover). Test mixed separators, a two-sided trade and a gift without spares.
 
 - [x] **Second local commit** (2026-12-24). Later commits also need approval. See [repository setup](PROGRESS.md#repository-setup) for the author.
 - [ ] **iPhone check** (team). Patio mode, gifts, fixtures, the software keyboard, the last profile after closing the app, and a full export and import.
@@ -53,16 +55,20 @@ Status on 2026-12-26. Done since the first commit are the last-profile memory, r
 ### Release
 
 - [x] **First GitHub push** (maintainer). Verified the [remote branch](PROGRESS.md#repository-setup) on 2026-12-25.
-- [ ] **First pull request and green `ci`** (maintainer). Protect `main` after the first result. Vercel setup remains part of the separately authorized release.
+- [x] **First pull request and green `ci`** (2026-12-26). Verified main protection and required check on PR #1.
 - [x] **Static build** (2026-12-26). Local and browser tests serve the exported site with the [release headers](ARCHITECTURE.md#static-release). Verify the hosted response after approval.
-- [ ] **Release approval**, then move the family collection with a backup. The public address is a new origin and starts empty.
+- [x] **First deployment** reported working by the maintainer. Transfer albums between origins via backup.
 - [ ] **Offline use and installation** (phase 9). Needed where the playground has no connection.
 
 ### After release preparation
 
-- [ ] **MegaCracks 2026–27 and Liga Este 2026–27**. Review the [candidate sources](CATALOG.md#next-collections), agree on completion rules and test separate albums before enabling each edition.
+- [x] **MegaCracks and Liga Este 2026–27** with [full checklist goals](CATALOG.md#next-collections). Physical checks pending.
 - [ ] **Adrenalyn XL 2026–27**. Add after publication and checklist review. Preserve the 2025–26 album.
-- [ ] **Profile management** (creator decides, assistant builds). Add, rename and delete. IDs are ready, but names are fixed in `adapters/catalogs.ts`. Ask for aliases, never real names, and confirm before deleting an album.
+- [x] **Profile management** with local aliases, icons and confirmed deletion.
+
+- [x] [Team entry and checklist sections](DECISIONS.md#team-entry-and-checklist-sections). Try a mixed pack in physical order and verify legibility on a phone.
+
+- [x] [Shared MegaCracks dropdown](DECISIONS.md#shared-megacracks-section) with the same options and selection across views.
 
 ### Trial with friends
 

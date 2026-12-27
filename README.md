@@ -1,6 +1,6 @@
 # Cromazo
 
-A mobile-first Spanish demo for managing physical football trading cards. It has the [Spanish LaLiga 2025–26 catalog](docs/CATALOG.md), local collector profiles, pack entry and two-sided trades. There is no sign-in or paid service. Only the real fixtures need an internet connection.
+A mobile-first Spanish demo for managing physical football trading cards. It has the [Spanish Adrenalyn XL 2025–26, MegaCracks and Liga Este 2026–27 catalogs](docs/CATALOG.md), local collector profiles, pack entry and two-sided trades. There is no sign-in or paid service. Only the real fixtures need an internet connection.
 
 ## Run locally
 
@@ -28,7 +28,9 @@ Stop with Control+C. Run `npm run preview:file` after UI or catalog edits and re
 
 ## Try it
 
-Both profiles start empty in the real LaLiga album. Its goal is 478 initial cards and 92 Plus cards. The 20 stadium BIS cards are optional. Search for 122 to see both Rodri Mendoza and Morente. Try 122 BIS and 123 BIS together. Expand the statistics strip to check the Elche total. See [catalog sources and import](docs/CATALOG.md).
+Open **Perfil → Gestionar perfiles** to choose an alias and icon. Try adding 1 and 1P separately in MegaCracks (762 slots). In Liga Este (663 slots) choose a team for repeated numbers. Every listed variant counts in both albums.
+
+Profiles start empty in the real LaLiga album. Its goal is 478 initial cards and 92 Plus cards. The 20 stadium BIS cards are optional. Search for 122 to see both Rodri Mendoza and Morente. Try 122 BIS and 123 BIS together. Expand the statistics strip to check the Elche total. See [catalog sources and import](docs/CATALOG.md).
 
 For the following regression exercises, choose **Mis colecciones → Muestra · 7 cromos**. This separate album retains the original demo quantities and edits. The selector remembers the collection for this tab.
 
@@ -40,7 +42,7 @@ For the following regression exercises, choose **Mis colecciones → Muestra · 
 
 ### Register several packs together
 
-Open **Abrir sobre → Cuadrícula**. Tap each card number once per copy in its team section. Choose a team from **Todos los equipos** to narrow the grid. **En el lote** counts that team’s copies. The summary and review cover every team, including **Sin equipo**. Use **Quitar último** for a slip or **Revisar sobres** to change individual quantities. **Seguir añadiendo** resumes the same batch. **Guardar sobres** saves it together. **Deshacer último sobre** reverses the whole batch. Switch to **Por número** to type, paste or correct a code.
+Open **Abrir sobre → Cuadrícula**. Tap each card number once per copy in its team section. Choose a team from **Todos los equipos** to narrow the grid. **En el lote** counts that team’s copies. The summary and review cover every team, including **Sin equipo**. Use **Quitar último** for a slip or **Revisar sobres** to change individual quantities. **Seguir añadiendo** resumes the same batch. **Guardar sobres** saves it together. **Deshacer último sobre** reverses the whole batch. Switch to **Por número** to type or paste a list using spaces, commas or line breaks. For example, `474 473 7 BIS 474` adds four entries.
 
 ### Start with an existing album
 
@@ -52,7 +54,9 @@ Open **Mi colección → Más opciones → Copia de seguridad**. Use **Guardar a
 
 ### Patio mode and gifts
 
-Open **Cambiar → Modo patio**. Type each number a friend reads aloud and tap **Siguiente**. A missing card turns the screen green and joins **Me sirven**. **Pasar a Recibo** moves the list to the trade. For a gift, leave one side of the trade empty and choose **Es un regalo**.
+Open **Cambiar → Modo patio**. Type each number a friend reads aloud and tap **Siguiente**. A missing card turns the screen green and joins **Me sirven**. **Elegir qué doy** moves the list to **Recibo** and opens **Puedo dar**. Tap **Doy** on the spares you want to offer and review both totals. If there are no available spares, **Revisar cambio** opens the review directly. For a gift, leave one side of the trade empty and choose **Es un regalo**.
+
+In Liga Este, tap **Abrir sobre → Por equipo → RMA → 1**, then **BAR → 1**. Alternatively paste `Real Madrid 1 4 7 BIS` and `Barcelona 1 3` on separate lines. Review before saving. In **Modo patio**, tap **Cambiar equipo** to move on. In MegaCracks choose **Sección → Autógrafos** in **Mi colección**. Open **Abrir sobre** to see the same section in the grid. Pick **Todas las secciones** to browse the full album.
 
 ## Verify
 

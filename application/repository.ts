@@ -1,6 +1,6 @@
 import type { Catalog } from "../domain/catalog";
 import type { Album, Command } from "../domain/inventory";
-export type Scope = { profile: string; catalog: Catalog };
+export type Scope = { profile: string; alias?: string; catalog: Catalog };
 export type Submission = {
   operation: string;
   revision: number;

@@ -48,7 +48,8 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
     counts = album.quantities;
   const progress = stats(album.goal, counts);
   const goalIds = new Set(album.goal);
-  const results = browse(cards, counts, { ...query, goal: goalIds });
+  const { visible, picker } = props.sections;
+  const results = browse(visible, counts, { ...query, goal: goalIds });
   const groups = ["series", "category"] as const;
   const filtered = groups.some((k) => query[k]) || query.special;
   const teams = matchingTeams(cards, "");
@@ -74,7 +75,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
         </div>
         <div className="relative">
           <p className="eyebrow">
-            {catalog.sample ? "Mi colección · Muestra" : "Inicial + Plus"}
+            {catalog.sample ? "Mi colección · Muestra" : catalog.id === "laliga-es-2526" ? "Inicial + Plus" : "Colección completa"}
           </p>
           <h1>
             {catalog.title}
@@ -116,7 +117,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
         </button>
         {details && (
           <div className="breakdown">
-            {!catalog.sample && (
+            {catalog.id === "laliga-es-2526" && (
               <p>478 iniciales + 92 de Plus. Los 20 estadios son opcionales.</p>
             )}
             <p>
@@ -295,11 +296,15 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
             >
               Especiales
             </button>
-            <button onClick={() => setQuery({ filter: "Todos", text: "" })}>
+            <button onClick={() => {
+              props.sections.reset();
+              setQuery({ filter: "Todos", text: "" });
+            }}>
               Limpiar filtros
             </button>
           </div>
         )}
+        {picker}
         <QuantityTabs
           value={query.filter}
           onChange={(filter) => setQuery({ ...query, filter })}

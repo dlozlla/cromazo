@@ -46,6 +46,8 @@ The versioned session storage adapter keys drafts by profile ID and catalog ID w
 
 Setup and the pack grid share catalog-order team grouping. The pack team filter affects only the displayed buttons. All entries contribute to the preview and commit. Both entry modes share one draft scoped to the current profile and catalog. Grid taps include an explicit card ID to disambiguate printed codes. Removing a position shifts the remaining choices with their codes. Text edits retain choices on the unchanged prefix. Derive grouped counts from the ordered preview. Submit one existing pack command for all resolved entries, preserving atomic save and undo.
 
+Liga Este normalizes a club line to one qualified code per slot (for example `RMA:7 BIS`). Match only team slots carrying that club code. Preserve explicit card IDs on taps. Flush a pending list under its previous club before switching. Club context is optional so existing drafts can still be resolved. MegaCracks sections filter the visible slots independently of inventory, goal and draft.
+
 ## Weekly schedule trial
 
 This applies only to the two test collections. The local fixture adapter builds fictional pairings for the current Monday. Use device-local calendar dates and refresh at the next Monday boundary, on page restore and on visibility changes. The sample matches by team label.
@@ -82,7 +84,7 @@ Keep schema upgrades separate from catalog revisions. A catalog change that keep
 
 ### Profile identity
 
-A profile has a permanent `id`, used in IndexedDB keys, and a display `name` (`adapters/catalogs.ts`). The first IDs remain `Azul` and `Verde` so existing albums need no migration. Never change an ID to rename a profile. `localStorage` key `cromazo.profile` holds the last chosen ID. It is read once per page load so other open tabs keep their profile. Unknown IDs fall back to the first profile.
+A profile has a permanent `id`, used in IndexedDB keys, and a display `name` and an icon (`domain/profiles.ts`). The first IDs remain `Azul` and `Verde` so existing albums need no migration. Never change an ID to rename a profile. `localStorage` key `cromazo.profile` holds the last chosen ID. It is read once per page load so other open tabs keep their profile. Unknown IDs fall back to the first profile. IndexedDB stores the list under the string key `profiles-v1` in albums. Deletion removes the profile and its array-keyed albums, favorites and operations atomically. Writes validate membership to prevent stale tabs from recreating deleted albums.
 
 ### Backup format
 

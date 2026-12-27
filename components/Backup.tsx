@@ -1,4 +1,3 @@
-import { profileName } from "../adapters/catalogs";
 import { useState } from "react";
 import { ArrowLeft, Check, Copy, HardDrive, Save } from "lucide-react";
 import { createBackup, maxBackupLength, readBackup } from "../domain/backup";
@@ -31,7 +30,7 @@ async function deliver(text: string, name: string) {
 }
 
 export function Backup({
-  scope: { catalog, profile },
+  scope: { catalog, profile, alias },
   album,
   busy,
   save,
@@ -41,7 +40,7 @@ export function Backup({
   const [incoming, setIncoming] = useState<Counts>();
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
-  const owner = profileName(profile);
+  const owner = alias ?? profile;
   const backup = createBackup(catalog, album);
   const now = stats(album.goal, album.quantities);
 
