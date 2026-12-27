@@ -1,3 +1,4 @@
+import { cardLabel } from "../domain/catalog";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { PackageOpen, Check, Plus, Trash2, Grid2X2, Hash } from "lucide-react";
 import { stats, displayPercent } from "../domain/catalog";
@@ -157,14 +158,14 @@ export function Pack(
             O pega una lista
             <textarea
               rows={2}
-              placeholder="474, 473, 474"
+              placeholder="474 473 7 BIS 474"
               value={raw}
               onChange={(e) => setPack(editPackText(pack, e.target.value))}
             />
           </label>
           <p className="hint">
-            Separa los números con comas o saltos de línea. Puedes repetir
-            cromos.
+            Separa los números con espacios, comas o saltos de línea. Puedes
+            repetir cromos.
           </p>
           <div className="row">
             <h2>Tu sobre ({codes.length})</h2>
@@ -191,7 +192,7 @@ export function Pack(
                       <option value="">Elige una…</option>
                       {options.map((c) => (
                         <option key={c.id} value={c.id}>
-                          {c.code} · {c.name}
+                          {c.code} · {cardLabel(c)}
                         </option>
                       ))}
                     </select>
@@ -199,7 +200,7 @@ export function Pack(
                 ) : (
                   <strong>
                     {code} ·{" "}
-                    {card?.name ??
+                    {card ? cardLabel(card) :
                       "No está en esta colección. Corrígelo arriba."}
                   </strong>
                 )}

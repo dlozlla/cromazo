@@ -1,3 +1,4 @@
+import { initialProfiles, updateProfiles, type Profile, type ProfileChange } from "../domain/profiles";
 import {
   Conflict,
   type Repository,
@@ -38,6 +39,53 @@ function connect(name: string): Promise<IDBDatabase> {
     };
   });
 }
+const profilesKey = "profiles-v1";
+
+// Keep profile changes, albums, favorites and receipts in one transaction.
+export async function profileList(change?: ProfileChange, name = "cromazo") {
+  const db = await connect(name);
+  try {
+    return await new Promise<Profile[]>((resolve, reject) => {
+      const tx = db.transaction(["albums", "operations"], change ? "readwrite" : "readonly");
+      const store = tx.objectStore("albums");
+      const read = store.get(profilesKey);
+      let result: Profile[];
+      let failure: unknown;
+      tx.oncomplete = () => resolve(result);
+      tx.onabort = () => reject(failure ?? tx.error ?? Error("No se pudo guardar el perfil."));
+      read.onsuccess = () => {
+        try {
+          result = read.result ?? initialProfiles;
+          if (!change) return;
+          result = updateProfiles(result, change);
+          store.put(result, profilesKey);
+          if (change.kind === "delete") {
+            const id = change.previous.id;
+            const range = IDBKeyRange.bound([id], [id, []], false, true);
+            store.delete(range);
+            tx.objectStore("operations").delete(range);
+          }
+        } catch (error) {
+          failure = error;
+          tx.abort();
+        }
+      };
+    });
+  } finally {
+    db.close();
+  }
+}
+
+// A stale tab must not recreate a removed profile on its next write.
+function checkProfile(store: IDBObjectStore, id: string) {
+  const read = store.get(profilesKey);
+  read.onsuccess = () => {
+    const profiles: Profile[] | undefined = read.result;
+    if (profiles && !profiles.some((profile) => profile.id === id))
+      store.transaction.abort();
+  };
+}
+
 const keyFor = ({ profile, catalog }: Scope) => [profile, catalog.id];
 
 export function localRepository(name = "cromazo"): Repository {
@@ -48,6 +96,7 @@ export function localRepository(name = "cromazo"): Repository {
         const tx = db.transaction(["albums", "operations"], "readwrite");
         const albums = tx.objectStore("albums"),
           operations = tx.objectStore("operations");
+        checkProfile(albums, scope.profile);
         const key = keyFor(scope);
         const snapshot = albums.get(key);
         const receipt = input
@@ -144,6 +193,7 @@ export function localRepository(name = "cromazo"): Repository {
       return await new Promise<string[]>((resolve, reject) => {
         const tx = db.transaction("albums", change ? "readwrite" : "readonly");
         const store = tx.objectStore("albums");
+        checkProfile(store, scope.profile);
         const key = [...keyFor(scope), "favorite-teams-v1"];
         const read = store.get(key);
         let teams: string[];

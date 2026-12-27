@@ -17,11 +17,9 @@ export const emptyPack: PackDraft = {
   team: "",
 };
 
-function split(raw: string) {
-  return raw
-    .split(/[,\n]/)
-    .map((code) => code.trim())
-    .filter(Boolean);
+function split(raw: string): string[] {
+  // Keep a spaced BIS suffix with its number, but never cross a line break.
+  return raw.match(/\d+[^\S\r\n]+bisb?(?=[\s,]|$)|[^\s,]+/gi) ?? [];
 }
 export function packCodes(draft: PackDraft) {
   const codes = split(draft.raw);

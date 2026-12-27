@@ -1,3 +1,4 @@
+import { cardLabel } from "../domain/catalog";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { ArrowLeft, ArrowRight, Megaphone, X } from "lucide-react";
 import { extras, lookup, type Card } from "../domain/catalog";
@@ -12,13 +13,13 @@ export function PatioMode({
   setPatio,
   basket,
   setBasket,
-  review,
+  nextStep,
 }: ScreenProps & {
   patio: Patio;
   setPatio: Dispatch<SetStateAction<Patio>>;
   basket: Basket;
   setBasket: Dispatch<SetStateAction<Basket>>;
-  review: () => void;
+  nextStep: { label: string; run: () => void };
 }) {
   const [number, setNumber] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -46,7 +47,7 @@ export function PatioMode({
       ),
     );
     setPatio(emptyPatio);
-    review();
+    nextStep.run();
   }
   return (
     <section className="workflow patio" data-verdict={heard?.verdict}>
@@ -112,7 +113,7 @@ export function PatioMode({
                     (counts[card.id] === 2 ? " repe" : " repes")}
             </strong>
             <span>
-              {card.name}
+              {cardLabel(card)}
               {heard.repeated
                 ? " · Ya está apuntado"
                 : heard.verdict === "missing" && !goal.has(card.id)
@@ -122,7 +123,7 @@ export function PatioMode({
           </div>
         ) : options.length > 1 ? (
           <div className="verdict-card">
-            <strong>¿Cuál de los dos?</strong>
+            <strong>{options.length === 2 ? "¿Cuál de los dos?" : "Elige equipo o serie"}</strong>
           </div>
         ) : code ? (
           <div className="verdict-card">
@@ -142,7 +143,7 @@ export function PatioMode({
           {options.map((option) => (
             <button key={option.id} onClick={() => choose(option)}>
               <b>{option.code}</b>
-              {option.name}
+              {cardLabel(option)}
             </button>
           ))}
         </div>
@@ -165,20 +166,20 @@ export function PatioMode({
                       })
                     }
                   >
-                    {item.code}
+                    {item.code}{item.section && " · " + item.section}
                     <X size={15} />
                   </button>
                 )
               );
             })}
           </div>
-          <p className="hint">Quita los que al final no te dé.</p>
+          <p className="hint">Estos cromos pasarán a Recibo. Quita los que no te dé.</p>
           <div className="actions">
             <button onClick={() => setPatio({ ...emptyPatio, open: true })}>
               Vaciar
             </button>
             <button className="primary" onClick={finish}>
-              Pasar a Recibo ({wanted.length})
+              {nextStep.label} <ArrowRight size={18} />
             </button>
           </div>
         </>

@@ -67,7 +67,8 @@ test("answers each number, then moves the missing cards to a gift", async ({
   await click(page, "Cambiar");
   await expect(page.getByText("Me sirven (3)")).toBeVisible();
   await click(page, "Quitar 4 de la lista");
-  await click(page, "Pasar a Recibo (2)");
+  await click(page, "Elegir qué doy");
+  await click(page, "Revisar · Doy 0 · Recibo 2");
   await expect(page.getByRole("heading", { name: "Recibo (2)" })).toBeVisible();
   await click(page, "Es un regalo");
   const dialog = page.getByRole("dialog", { name: "¿Te lo regalan?" });
@@ -97,4 +98,34 @@ test("gives a spare card away and can undo it", async ({ page }) => {
   ).toBeDisabled();
   await click(page, "Deshacer cambio");
   await expect(card).toContainText("1 repe");
+});
+
+test("guides the collector to their spares before reviewing both sides", async ({ page }) => {
+  await page.getByLabel("Buscar cromo").fill("3");
+  await click(page, "Rango");
+  await page.getByLabel("Desde").fill("3");
+  await click(page, "Modo patio");
+  await page.getByLabel("Número que dice tu amigo").fill("3");
+  await click(page, "Siguiente");
+  await click(page, "Elegir qué doy");
+  await expect(page.getByRole("button", { name: "Puedo dar" }))
+    .toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Buscar cromo")).toHaveValue("");
+  await expect(page.locator("article")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Cambiar", exact: true })).toBeInViewport();
+  await page.screenshot({ path: "test-results/patio-give.png" });
+  await click(page, "Doy 2");
+  await click(page, "Revisar · Doy 1 · Recibo 1");
+  await click(page, "Confirmar cambio");
+  await click(page, "Mi colección");
+  await expect(page.locator(".meter-label")).toContainText("2 de 570");
+});
+
+test("goes directly to review when there are no spares", async ({ page }) => {
+  await page.getByLabel("Perfil", { exact: true }).selectOption("Verde");
+  await click(page, "Modo patio");
+  await page.getByLabel("Número que dice tu amigo").fill("3");
+  await click(page, "Siguiente");
+  await click(page, "Revisar cambio");
+  await expect(page.getByRole("button", { name: "Es un regalo" })).toBeVisible();
 });

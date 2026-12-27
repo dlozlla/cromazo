@@ -36,7 +36,7 @@ test("saves a backup, restores it in another profile and undoes it", async ({
   expect(layout).toEqual({ overflow: false, small: [] });
   await page.screenshot({ path: "test-results/backup.png", fullPage: true });
 
-  await page.getByLabel("Perfil").selectOption("Verde");
+  await page.getByLabel("Perfil", { exact: true }).selectOption("Verde");
   await expect(progress).toContainText("0 de 570");
   await click(page, "Añadir 1");
   await expect(progress).toContainText("1 de 570");
@@ -63,7 +63,7 @@ test("saves a backup, restores it in another profile and undoes it", async ({
   await click(page, "Sustituir mi álbum");
   await expect(page.locator(".numbers")).toContainText("1 Repe");
   await page.reload();
-  await page.getByLabel("Perfil").selectOption("Verde");
+  await page.getByLabel("Perfil", { exact: true }).selectOption("Verde");
   await expect(
     page.getByRole("article", { name: "7 Parada", exact: true }),
   ).toContainText("1 repe");

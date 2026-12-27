@@ -19,6 +19,14 @@ function key({ profile, catalog }: Scope) {
   return "cromazo.drafts.v1." + JSON.stringify([profile, catalog.id]);
 }
 
+export function clearDrafts(scope: Scope) {
+  try {
+    sessionStorage.removeItem(key(scope));
+  } catch {
+    // The browser has disabled session storage.
+  }
+}
+
 export function storeDrafts(scope: Scope, drafts: Drafts, pending?: Pending) {
   const { pack, basket, patio } = drafts;
   try {
@@ -39,11 +47,7 @@ export function storeDrafts(scope: Scope, drafts: Drafts, pending?: Pending) {
     sessionStorage.setItem(key(scope), JSON.stringify(snapshot));
   } catch {
     // A blocked or full tab store must not prevent editing the album.
-    try {
-      sessionStorage.removeItem(key(scope));
-    } catch {
-      // The browser has disabled session storage.
-    }
+    clearDrafts(scope);
   }
 }
 
@@ -63,7 +67,7 @@ function restorePack({ pack, version }: Snapshot, { catalog }: Scope) {
     if (id) choices[kept.length] = id;
     kept.push(code);
   });
-  const team = catalog.cards.some((c) => (c.team || "Sin equipo") === pack.team)
+  const team = catalog.cards.some((c) => (c.section || c.team || "Sin equipo") === pack.team)
     ? pack.team
     : "";
   return {

@@ -1459,3 +1459,74 @@ main:has(.patio[data-verdict="missing"]) :is(.demo, .hint) {
   color: var(--ink);
   font-size: 16px;
 }
+
+.profile {
+  max-width: 42%;
+}
+.profile .alias {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profiles strong, .profiles h2 {
+  overflow-wrap: anywhere;
+}
+.profile-item strong {
+  flex: 1;
+}
+.profiles .primary, .profiles .danger {
+  width: 100%;
+  margin-top: 12px;
+}
+.profiles .danger {
+  color: white;
+  background: #b91c32;
+}
+.profiles form .row button {
+  flex: 1;
+  margin-top: 12px;
+}
+.profile-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+.profile-icons button {
+  padding: 0;
+  font-size: 23px;
+  background: #edf2ff;
+}
+.profile-icons button[aria-pressed=true] {
+  outline: 3px solid var(--blue);
+}
+.number[data-long=true] {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.slot-grid button, .pack-grid button {
+  overflow-wrap: anywhere;
+  height: auto;
+}
+.slot-grid span small, .pack-grid strong small {
+  display: block;
+  font-size: 13px;
+}
+.profiles label {
+  display: block;
+  font-weight: 700;
+}
+.profiles input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid #879ac2;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.profile-icons button {
+  border-radius: 12px;
+  min-height: 46px;
+}

@@ -1,3 +1,4 @@
+import { cardLabel } from "../domain/catalog";
 import { TeamBadge } from "./TeamBadge";
 import {
   ArrowLeft,
@@ -93,7 +94,7 @@ export function PackGrid({
               <article className="card" key={card.id}>
                 <div className="info min-w-0 flex-1">
                   <strong>
-                    {card.code} · {card.name}
+                    {card.code} · {cardLabel(card)}
                   </strong>
                   <span className={"status " + (isNew ? "owned" : "spare")}>
                     {isNew && "Nuevo"}
@@ -178,13 +179,13 @@ export function PackGrid({
                         return (
                           <button
                             key={card.id}
-                            aria-label={"Añadir al lote " + card.code}
+                            aria-label={"Añadir al lote " + card.code + (card.section ? " · " + card.section + " · " + card.name : "")}
                             aria-describedby={"batch-count-" + card.id}
                             disabled={busy}
                             className={count ? "picked" : ""}
                             onClick={() => add(card)}
                           >
-                            <strong>{card.code}</strong>
+                            <strong>{card.code}{card.series.startsWith("Autógrafo") && <small>{card.name}</small>}</strong>
                             <span aria-hidden>
                               {count ? "×" + count : <Plus size={16} />}
                             </span>

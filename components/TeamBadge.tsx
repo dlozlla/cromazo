@@ -1,4 +1,7 @@
 const badges: Readonly<Record<string, readonly [string, string]>> = {
+  "RC Deportivo": ["DEP", "#234b9a"],
+  "Málaga CF": ["MAL", "#287089"],
+  "Racing de Santander": ["RAC", "#066042"],
   "D. Alavés": ["ALA", "#234b9a"],
   "Athletic Club": ["ATH", "#ad1b32"],
   "Atlético de Madrid": ["ATM", "#ad203d"],

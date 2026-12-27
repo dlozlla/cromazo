@@ -1,14 +1,14 @@
 # Project handoff
 
-_Last updated 2026-12-26_
+_Last updated 2026-12-27_
 
-**Phase 8 · Static release preparation. The export passed local checks.** The app runs locally with no accounts. The prototype branch is on GitHub. Deployment is pending.
+**Phase 8 · Friend trial preparation.** The maintainer reports the first deployment on Vercel works. This branch adds two season albums and local profile management.
 
 ## Resume here
 
 1. Read [AGENTS.md](../AGENTS.md), this file, [DECISIONS](DECISIONS.md) and [Next work](IMPLEMENTATION_PLAN.md#next-work), which holds the ordered task list with owners.
-2. Use the SHA-256 checkout described in [repository setup](#repository-setup) for GitHub work. The maintainer handles commits and pushes. The first pull request is pending.
-3. **Next steps** — check GitHub CI, review the fixture provider terms and confirm the Vercel project before deployment. Then prepare the [2026–27 albums](CATALOG.md#next-collections). On the iPhone, try reloading a pack, a trade and a patio list in the same tab before confirming.
+2. Use the SHA-256 checkout described in [repository setup](#repository-setup) for GitHub work. The maintainer handles commits and pushes. PR #1 merged at `f0b064c` and main CI passed. Current branch: `feature/pack-and-patio`.
+3. **Next steps** — check the preview on an iPhone, compare [season entries](CATALOG.md#next-collections) against physical cards and review fixture provider terms before wider sharing.
 
 **Direction agreed on 2026-12-24.** Backup first, then a release without accounts, then a trial with friends. Accounts and cloud storage follow only if that trial supports them ([D27 and D28](DECISIONS.md#backup-and-early-release)).
 
@@ -18,23 +18,22 @@ _Last updated 2026-12-26_
 
 | Question | Who decides |
 | --- | --- |
-| How are profiles added, renamed and deleted? Do they have a color or a drawing? | Creator |
 | Is the **⋯** menu understood without an explanation? | Creator, by trying it |
 | Would a personal value per card help, as in "this one is worth 3"? See the [idea](PRODUCT.md#proposed-next-features). | Creator |
-| Which updates and special cards count toward completing MegaCracks and Liga Este 2026–27? | Creator |
 | Do the TheSportsDB terms allow the public release? | Supervising adult |
-| Which GitHub no-reply address and Vercel account? | Supervising adult |
 
 ## Repository setup
 
 - On 2026-12-25, the maintainer supplied the public GitHub remote and reserved the first push for manual execution. Its `main` already contains an Apache License. The remote uses SHA-256 object IDs and the original local checkout uses SHA-1, so a fetch between them fails.
 - The adjacent `cromazo-github` checkout uses the remote's object format. Its `feature/local-prototype` branch starts from `origin/main` and carries the two project commits with new IDs and locally verified SSH signatures. Both project trees matched the originals byte for byte, and the original checkout and its commit IDs were retained. Git uses the Homebrew executable, and the separate Apple Command Line Tools are selected.
 - The new checkout has a repository-local neutral Git identity. Keep it until the maintainer supplies a GitHub no-reply address. The first manual push is visible on GitHub.
-- The first push of `feature/local-prototype` reached `dd4bb7c`. Open a pull request into `main` to run Checks. The workflow uses `actions/checkout@v7` to support the remote's object format. Once `ci` has reported, require pull requests and that check as described in the [repository requirements](ARCHITECTURE.md#confirmed-quality-and-repository-requirements).
+- The first push of `feature/local-prototype` reached `dd4bb7c`. PR #1 targets `main`. The workflow uses `actions/checkout@v7` to support the remote's object format. On 2026-12-26 the maintainer authorized [main protection](ARCHITECTURE.md#confirmed-quality-and-repository-requirements). All contributors including admins must use an up-to-date PR with a successful GitHub Actions `ci` check. Zero approvals are required. Force pushes and branch deletion are blocked.
 
 ## Completed
 
-- Prepared the [static export](ARCHITECTURE.md#static-release) with shared deployment headers and a local server. [D34](DECISIONS.md#release-and-season-priorities) records the current-season backlog. The new catalogs still need review and implementation.
+- [D35](DECISIONS.md#pack-lists-and-patio-handover) adds space-separated pack entry and guides patio users through **Puedo dar** before review. Try both on a phone, including a profile with no spares.
+
+- Prepared the [static export](ARCHITECTURE.md#static-release) with shared deployment headers and a local server. [D34](DECISIONS.md#release-and-season-priorities) records the current-season backlog. D36 and D37 add local alias and icon management and both full 2026–27 checklists.
 
 - Implemented [D33](DECISIONS.md#draft-recovery) on `feature/local-prototype` in the SHA-256 checkout.
 
@@ -55,7 +54,7 @@ _Last updated 2026-12-26_
 
 - Added [D26](DECISIONS.md#batch-undo-and-team-icons). The batch undo asks for confirmation. The team selector, grids and fixtures have original team icons. Official crests remain pending an authorized source.
 - Implemented [D27](ARCHITECTURE.md#backup-format). **Copia de seguridad** in **Mi colección** exports an album as a file or text and restores it with review and undo. Also corrected a browser test whose name search matched two cards in the real catalog.
-- The app now reopens on the last profile, and profiles have a [stable ID](ARCHITECTURE.md#profile-identity) separate from their name. There is no rename screen yet.
+- The app now reopens on the last profile, and profiles have a [stable ID](ARCHITECTURE.md#profile-identity) separate from their name.
 - Implemented [D29 and D30](DECISIONS.md#real-fixtures-and-a-simpler-home). **Partidos** loads the real next matchday in the LaLiga album. **Más opciones** holds album setup, backup and their undo.
 - Implemented [D31 and D32](DECISIONS.md#patio-mode-and-gifts). **Cambiar → Modo patio** answers each number a friend reads aloud and collects the missing cards. Trades accept one empty side as a confirmed gift.
 
@@ -65,10 +64,12 @@ _Last updated 2026-12-26_
 - Follow the [phone trial](IMPLEMENTATION_PLAN.md#next-trial). Check the season album against physical cards, especially the [reconciled variants](CATALOG.md#reconciliation-notes). The original seven-card iPhone persistence check passed. The updated season still needs on-device confirmation.
 - The import uses reviewed JSON. The source lists were available as extracted text. No original PDFs or artwork are bundled. Extra promotions remain out of scope. See [coverage](CATALOG.md#coverage-and-sources).
 - Fixtures depend on a free third-party service whose publishing terms are unreviewed. Local data has no automatic backup. Export it by hand. Closing the tab can discard unconfirmed drafts. Discuss privacy and services before starting phase 6.
-- Local tooling used Node 26.4.0 and npm 11.17.0. The installed binary lacks the LTS flag. Shell DNS access was unavailable. The [pinned LTS toolchain](ARCHITECTURE.md#phase-2-foundation) and Linux workflow remain unverified. The first lockfile was resolved using cached npm package metadata and archives. npm reports a deprecation warning for ESLint 9.
-- Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. Linux CI results and main protection are pending.
+- Local tooling used Node 26.4.0 and npm 11.17.0. The installed binary lacks the LTS flag. Shell DNS access was unavailable. The [pinned LTS toolchain](ARCHITECTURE.md#phase-2-foundation) was verified in Linux CI. The first lockfile was resolved using cached npm package metadata and archives. npm reports a deprecation warning for ESLint 9.
+- Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. GitHub reported both verify and ci successful on PR #1 at `59f576a`. The required check passed and GitHub reported the PR mergeable after protection was enabled.
 
 ## Validation
+
+- **2026-12-27, friend trial branch.** Lint, types, 81 unit tests, static build and portable preview passed. Inspected the mobile alias dialog and parallel counts. Tightened browser selectors for the profile picker and cancellation inside a dialog. Check the PR for the final browser run. Physical device and publisher checks remain open.
 
 - **2026-12-26, static export.** On local Node 26.4.0, lint, strict types, 76 unit tests, production export, portable preview and all 38 Playwright tests passed with three workers. Verified exported asset delivery, restricted file access, response headers, fixture requests with a simulated provider and mobile layouts. Hosted HTTPS, rollback and physical iPhone checks are pending.
 

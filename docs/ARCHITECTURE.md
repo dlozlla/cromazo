@@ -82,7 +82,7 @@ Keep schema upgrades separate from catalog revisions. A catalog change that keep
 
 ### Profile identity
 
-A profile has a permanent `id`, used in IndexedDB keys, and a display `name` (`adapters/catalogs.ts`). The first IDs remain `Azul` and `Verde` so existing albums need no migration. Never change an ID to rename a profile. `localStorage` key `cromazo.profile` holds the last chosen ID. It is read once per page load so other open tabs keep their profile. Unknown IDs fall back to the first profile.
+A profile has a permanent `id`, used in IndexedDB keys, and a display `name` and an icon (`domain/profiles.ts`). The first IDs remain `Azul` and `Verde` so existing albums need no migration. Never change an ID to rename a profile. `localStorage` key `cromazo.profile` holds the last chosen ID. It is read once per page load so other open tabs keep their profile. Unknown IDs fall back to the first profile. IndexedDB stores the list under the string key `profiles-v1` in albums. Deletion removes the profile and its array-keyed albums, favorites and operations atomically. Writes validate membership to prevent stale tabs from recreating deleted albums.
 
 ### Backup format
 

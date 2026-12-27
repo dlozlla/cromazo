@@ -27,4 +27,9 @@ Reviewed the indexed text of the publisher's lists. Page images were unavailable
 
 ## Next collections
 
-[D34](DECISIONS.md#release-and-season-priorities) prioritizes two Spanish 2026–27 albums after release preparation. Candidate indexes for review are [MegaCracks by edition](https://www.decromosconjr.es/megacracks-2026-27-listado-ediciones/) and [Liga Este by edition](https://www.decromosconjr.es/liga-este-2026-27-listado-ediciones/). Verify against publisher lists and physical samples before import. Confirm which updates and variants count with the creator. Give each album a distinct ID and validate its own numbering scheme. Add Adrenalyn XL 2026–27 once the publisher releases the checklist.
+The 2026–27 Spanish trial uses factual checklist data reviewed on 2026-12-27. The creator chose every entry including parallels. The two collector lists were checked against additional indexes where possible. Publisher confirmation and physical checks remain pending.
+
+- [MegaCracks](https://www.decromosconjr.es/megacracks-2026-27-listado/) and [secondary reference](https://davileti9.com/megacracks-2026-27/) — 762 slots including 85 P parallels. Autographs with the same code use distinct player keys.
+- [Liga Este](https://www.decromosconjr.es/liga-este-2026-27-listado-checklist/) and [secondary reference](https://davileti9.com/liga-este-2026-27/) — 663 slots including 501 team stickers, 69 signings, 15 ADN, 9 Fantasy, 23 Draft, 23 Kromix, 21 extras and two commemoratives. C1 and C2 are local labels for the left and right commemoratives. Team and series distinguish reused numbers.
+
+The [season adapter](../adapters/season.ts) reads stable key, code, name, team and series. Preserve keys across corrections. Review changes in both JSON files with the [season tests](../tests/unit/season.test.ts). The older catalog CLI applies to Adrenalyn only. Add Adrenalyn XL 2026–27 after checklist publication.

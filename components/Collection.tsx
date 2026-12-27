@@ -74,7 +74,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
         </div>
         <div className="relative">
           <p className="eyebrow">
-            {catalog.sample ? "Mi colección · Muestra" : "Inicial + Plus"}
+            {catalog.sample ? "Mi colección · Muestra" : catalog.id === "laliga-es-2526" ? "Inicial + Plus" : "Colección completa"}
           </p>
           <h1>
             {catalog.title}
@@ -116,7 +116,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
         </button>
         {details && (
           <div className="breakdown">
-            {!catalog.sample && (
+            {catalog.id === "laliga-es-2526" && (
               <p>478 iniciales + 92 de Plus. Los 20 estadios son opcionales.</p>
             )}
             <p>

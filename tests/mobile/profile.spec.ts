@@ -5,7 +5,7 @@ test("remembers the last profile without switching other open tabs", async ({
   context,
 }) => {
   await page.goto("/");
-  const profile = page.getByLabel("Perfil");
+  const profile = page.getByLabel("Perfil", { exact: true });
   await expect(profile).toHaveValue("Azul");
   const other = await context.newPage();
   await other.goto("/");
@@ -20,11 +20,11 @@ test("remembers the last profile without switching other open tabs", async ({
 
   await other.getByRole("button", { name: "Equipos", exact: true }).click();
   await other.getByRole("button", { name: "Abrir sobre" }).click();
-  await expect(other.getByLabel("Perfil")).toHaveValue("Azul");
+  await expect(other.getByLabel("Perfil", { exact: true })).toHaveValue("Azul");
   await page.close();
   const reopened = await context.newPage();
   await reopened.goto("/");
-  await expect(reopened.getByLabel("Perfil")).toHaveValue("Verde");
+  await expect(reopened.getByLabel("Perfil", { exact: true })).toHaveValue("Verde");
 });
 
 test("falls back to the first profile when the saved one is unknown", async ({
@@ -35,5 +35,5 @@ test("falls back to the first profile when the saved one is unknown", async ({
   );
   await page.goto("/");
   await expect(page.locator(".meter-label")).toBeVisible();
-  await expect(page.getByLabel("Perfil")).toHaveValue("Azul");
+  await expect(page.getByLabel("Perfil", { exact: true })).toHaveValue("Azul");
 });

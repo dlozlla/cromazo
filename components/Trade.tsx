@@ -1,3 +1,4 @@
+import { cardLabel } from "../domain/catalog";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import {
   ArrowDownUp,
@@ -96,8 +97,23 @@ export function Trade(
     )
       reset();
   }
-  if (props.patio.open && !review)
-    return <PatioMode {...props} review={() => showCart(true)} />;
+  function chooseSpareCards() {
+    search("");
+    setMin("");
+    setMax("");
+    showRange(false);
+    setFilter("Repes");
+    window.scrollTo(0, 0);
+  }
+  if (props.patio.open && !review) {
+    const hasSpare = catalog.cards.some(({ id }) =>
+      canAdd(basket, "give", id, counts[id] ?? 0),
+    );
+    const nextStep = hasSpare
+      ? { label: "Elegir qué doy", run: chooseSpareCards }
+      : { label: "Revisar cambio", run: () => showCart(true) };
+    return <PatioMode {...props} nextStep={nextStep} />;
+  }
   if (review) {
     return (
       <section className="panel workflow cart">
@@ -142,7 +158,7 @@ export function Trade(
                     >
                       <div className="info min-w-0 flex-1">
                         <strong>
-                          {code} · {card.name}
+                          {code} · {cardLabel(card)}
                         </strong>
                         <span className={over ? "warning" : "status missing"}>
                           {over
@@ -301,7 +317,11 @@ export function Trade(
         ))}
       </div>
       <div className="row">
-        <p className="hint">Tu última copia se queda contigo.</p>
+        <p className="hint">
+          {filter === "Repes" && incoming > 0 && !outgoing
+            ? "Pulsa Doy en las repes que quieras dar a cambio."
+            : "Tu última copia se queda contigo."}
+        </p>
         <Undo {...props} kind="trade" />
       </div>
       <div className="list">

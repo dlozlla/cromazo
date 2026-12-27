@@ -1,5 +1,6 @@
 import type { Card, Catalog } from "../domain/catalog";
 
+import { megaCracks, ligaEste } from "./season";
 import data from "../data/laliga-2025-26.json";
 import { importLiga } from "./laliga";
 
@@ -63,13 +64,6 @@ export const catalogs = [
     card("west", "473", "Oeste", "Equipo Luna", "Estrellas", true),
   ]),
   laLiga,
+  megaCracks,
+  ligaEste,
 ];
-// IDs are storage keys and must never change. Names are only for display.
-// The first IDs match the original names, so existing albums keep working.
-export const profiles = [
-  { id: "Azul", name: "Azul" },
-  { id: "Verde", name: "Verde" },
-];
-export function profileName(id: string) {
-  return profiles.find((p) => p.id === id)?.name ?? id;
-}

@@ -109,6 +109,16 @@ The team chose IndexedDB because the same transaction can guard the last copy, r
 
 **D34 · Requested · 2026-12-26 · Product direction.** Prepare the static release before profile management. Follow with MegaCracks and Liga Este for 2026–27 so collectors can use the current season. Add Adrenalyn XL 2026–27 when published and verified. Keep each edition independent to preserve the existing Adrenalyn XL 2025–26 inventories. This updates the work order in the [plan](IMPLEMENTATION_PLAN.md#next-work). Publication remains subject to D6 and D28.
 
+## Pack lists and patio handover
+
+**D35 · Requested · 2026-12-27 · Product feedback.** Accept spaces alongside commas and line breaks in pasted pack lists for quicker entry. Keep the BIS suffix with its number. After collecting wanted cards in patio mode, guide the collector to their spares before review. The previous direct review suggested a gift too early. Keep direct review when no further spares can be given. Confirmation still controls inventory changes.
+
+### Profiles and full checklists
+
+**D36 · Confirmed · 2026-12-27 · Product Owner.** Use a local alias and a selectable icon for recognition on a shared device. Preserve identifiers through edits. Avoid photos and accounts.
+
+**D37 · Confirmed · 2026-12-27 · Product Owner.** Count every entry in both [2026–27 checklists](CATALOG.md#next-collections), including parallels. A base-only goal would hide these missing cards. Keep D25 for the prior edition.
+
 ## Proposed
 
 ### P4 Accounts, if the trial justifies them
