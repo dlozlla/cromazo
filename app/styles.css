@@ -1530,3 +1530,92 @@ main:has(.patio[data-verdict="missing"]) :is(.demo, .hint) {
   border-radius: 12px;
   min-height: 46px;
 }
+.club-picker, .section-picker {
+  display: block;
+  margin: 10px 0 14px;
+  font-weight: 700;
+}
+.section-picker select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  min-height: 46px;
+  background: white;
+  border: 1px solid #bdcef3;
+  border-radius: 12px;
+}
+.club-keys {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+.club-keys button {
+  min-height: 44px;
+  padding: 2px;
+  background: #eaf0ff;
+  color: #142a69;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.club-keys button[aria-pressed=true] {
+  background: var(--blue);
+  color: white;
+}
+.club-keys.digits button {
+  flex-direction: column;
+  line-height: 1.1;
+  background: white;
+  border: 1px solid #bdcef3;
+}
+.club-keys.digits button.marked {
+  background: #d3faf1;
+  border-color: #16846d;
+  color: #075c51;
+}
+.patio[data-club] {
+  gap: 6px;
+}
+.patio[data-club] .club-picker {
+  margin: 0;
+}
+.patio[data-club] .verdict {
+  position: sticky;
+  top: 4px;
+  z-index: 1;
+}
+.patio[data-club] .verdict-card {
+  min-height: 78px;
+  padding: 8px;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+}
+.patio[data-club] .verdict-card b {
+  grid-row: span 2;
+  font-size: 26px;
+}
+.patio[data-club] .verdict-card strong {
+  font-size: 21px;
+}
+.patio[data-club] .verdict-card span:only-child {
+  grid-column: span 2;
+}
+.patio[data-club] .digits button {
+  scroll-margin-block: 95px 150px;
+}
+.patio[data-verdict="missing"] .actions {
+  background: #5fe08f;
+}
+.slot-grid:has(.named-slot) {
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+}
+.slot-grid button .named-slot {
+  color: var(--ink);
+  font-size: 15px;
+}
+.named-slot small {
+  margin-top: 4px;
+  color: var(--muted);
+}

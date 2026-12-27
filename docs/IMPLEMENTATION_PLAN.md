@@ -66,6 +66,8 @@ Status on 2026-12-27. Done since the first commit are the last-profile memory, r
 - [ ] **Adrenalyn XL 2026–27**. Add after publication and checklist review. Preserve the 2025–26 album.
 - [x] **Profile management** with local aliases, icons and confirmed deletion.
 
+- [x] [Team entry and checklist sections](DECISIONS.md#team-entry-and-checklist-sections). Try a mixed pack in physical order and verify legibility on a phone.
+
 ### Trial with friends
 
 - [ ] Watch two or three friends use it. Record what they use and where they hesitate.

@@ -1,3 +1,4 @@
+import { ClubPicker } from "./SeasonPicker";
 import { cardLabel } from "../domain/catalog";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { PackageOpen, Check, Plus, Trash2, Grid2X2, Hash } from "lucide-react";
@@ -30,6 +31,7 @@ export function Pack(
   const { pack, setPack } = props;
   const { raw, number, choices, grid } = pack;
   const [review, setReview] = useState(false);
+  const byTeam = catalog.cards.some(c => c.club);
   const codes = packCodes(pack);
   function showReview(open: boolean) {
     setReview(open);
@@ -37,7 +39,8 @@ export function Pack(
   }
   function setNumber(value: string) {
     const choices = { ...pack.choices };
-    if (number.trim()) delete choices[codes.length - 1];
+    const start = packCodes({ ...pack, number: "" }).length;
+    for (let i = start; i < codes.length; i++) delete choices[i];
     setPack({ ...pack, number: value, choices });
   }
   function remove(index: number) {
@@ -89,7 +92,7 @@ export function Pack(
               onClick={() => setPack({ ...pack, grid: false })}
             >
               <Hash size={17} />
-              Por número
+              {byTeam ? "Por equipo" : "Por número"}
             </button>
             <button
               aria-pressed={grid}
@@ -103,7 +106,7 @@ export function Pack(
           <Undo {...props} kind="pack" />
         </>
       )}
-      {grid ? (
+      {grid || review ? (
         <PackGrid
           team={pack.team}
           chooseTeam={(team) => setPack({ ...pack, team })}
@@ -121,6 +124,14 @@ export function Pack(
         />
       ) : (
         <>
+          <ClubPicker cards={catalog.cards} club={pack.club}
+            choose={club => setPack({ ...addToPack(pack), club })}
+            tap={card => setPack(addToPack(pack, card))}
+            counts={entries.reduce<Record<string, number>>((counts, { card }) => {
+              if (card) counts[card.id] = (counts[card.id] ?? 0) + 1;
+              return counts;
+            }, {})} />
+          {pack.club && <strong>Números de {pack.club}</strong>}
           <form
             className="row gap"
             onSubmit={(e) => {
@@ -131,8 +142,8 @@ export function Pack(
             <div className="search flex items-center">
               <input
                 aria-label="Número del sobre"
-                inputMode="numeric"
-                placeholder="Número"
+                inputMode={pack.club || catalog.cards[0]?.group ? "text" : "numeric"}
+                placeholder={pack.club ? "Ej. 1 4 7 12" : "Número"}
                 autoComplete="off"
                 value={number}
                 onChange={(e) => setNumber(e.target.value)}
@@ -155,17 +166,17 @@ export function Pack(
             </button>
           </form>
           <label className="block">
-            O pega una lista
+            O pega una lista{byTeam && " de varios equipos"}
             <textarea
               rows={2}
-              placeholder="474 473 7 BIS 474"
+              placeholder={byTeam ? "Real Madrid 1 4 7\nBAR 1 3 8" : "474 473 7 BIS 474"}
               value={raw}
               onChange={(e) => setPack(editPackText(pack, e.target.value))}
             />
           </label>
           <p className="hint">
-            Separa los números con espacios, comas o saltos de línea. Puedes
-            repetir cromos.
+            {byTeam ? "Una línea por equipo. Por ejemplo, Real Madrid 1 4 o BAR 1 3. Para series especiales, usa la cuadrícula."
+              : "Separa los números con espacios, comas o saltos de línea. Puedes repetir cromos."}
           </p>
           <div className="row">
             <h2>Tu sobre ({codes.length})</h2>
@@ -199,7 +210,7 @@ export function Pack(
                   </label>
                 ) : (
                   <strong>
-                    {code} ·{" "}
+                    {card?.code ?? code} ·{" "}
                     {card ? cardLabel(card) :
                       "No está en esta colección. Corrígelo arriba."}
                   </strong>
@@ -226,10 +237,10 @@ export function Pack(
             <button
               className="primary"
               disabled={!valid || busy}
-              onClick={confirm}
+              onClick={byTeam ? () => showReview(true) : confirm}
             >
               <Check size={19} />
-              Guardar sobre
+              {byTeam ? "Revisar sobre · " + codes.length : "Guardar sobre"}
             </button>
           </div>
         </>

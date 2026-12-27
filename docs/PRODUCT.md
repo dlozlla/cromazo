@@ -25,6 +25,10 @@ The [first trial feedback](DECISIONS.md#first-trial-feedback) adds direct team l
 
 Follow the [mobile interaction checks](DESIGN.md#interaction-checks).
 
+**Liga Este.** Enter cards in pack order using team and number buttons or paste one team per line. Switching teams keeps previous choices. Patio mode holds the current team until changed. Plain numbers without team context still require explicit disambiguation.
+
+**MegaCracks.** The setup and pack grids start with the main collection. Switch between main cards, Power parallels, BIS updates, special editions, autographs and indexes without losing selections. All six groups contribute to the same album.
+
 ## Counting rules
 
 Quantity is the source of truth. For each nonnegative integer quantity, zero means missing, one means owned once and higher values allow trading all but one copy. Show the difference between these statistics.

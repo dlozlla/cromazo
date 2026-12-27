@@ -1,3 +1,4 @@
+import { teamLine } from "./teams";
 import type { Card } from "./catalog";
 import type { Entry } from "./inventory";
 
@@ -7,6 +8,7 @@ export type PackDraft = {
   choices: Record<number, string>;
   grid: boolean;
   team: string;
+  club?: string;
 };
 
 export const emptyPack: PackDraft = {
@@ -17,13 +19,23 @@ export const emptyPack: PackDraft = {
   team: "",
 };
 
-function split(raw: string): string[] {
+function tokens(raw: string): string[] {
   // Keep a spaced BIS suffix with its number, but never cross a line break.
-  return raw.match(/\d+[^\S\r\n]+bisb?(?=[\s,]|$)|[^\s,]+/gi) ?? [];
+  return raw.match(/(?:[a-z]{3}:)?\d+[^\S\r\n]+bisb?(?=[\s,]|$)|[^\s,]+/gi) ?? [];
 }
+function split(raw: string): string[] {
+  return raw.split(/[\r\n]+/).flatMap(line => {
+    const scoped = teamLine(line);
+    if (!scoped) return tokens(line);
+    return tokens(scoped.rest).map(code => scoped.club + ":" + code);
+  });
+}
+
 export function packCodes(draft: PackDraft) {
   const codes = split(draft.raw);
-  if (draft.number.trim()) codes.push(draft.number.trim());
+  if (draft.club) {
+    for (const code of tokens(draft.number)) codes.push(draft.club + ":" + code);
+  } else if (draft.number.trim()) codes.push(draft.number.trim());
   return codes;
 }
 
@@ -35,8 +47,9 @@ export function editPackText(draft: PackDraft, raw: string): PackDraft {
   for (let i = 0; i < after.length && before[i] === after[i]; i++) {
     if (draft.choices[i]) choices[i] = draft.choices[i];
   }
-  if (draft.number && draft.choices[before.length]) {
-    choices[after.length] = draft.choices[before.length];
+  const length = packCodes(draft).length;
+  for (let i = before.length; i < length; i++) {
+    if (draft.choices[i]) choices[after.length + i - before.length] = draft.choices[i];
   }
   return { ...draft, raw, choices };
 }
@@ -47,7 +60,7 @@ export function addToPack(draft: PackDraft, card?: Card): PackDraft {
   const choices = card
     ? { ...draft.choices, [codes.length]: card.id }
     : draft.choices;
-  if (card) codes.push(card.code);
+  if (card) codes.push(card.club ? card.club + ":" + card.code : card.code);
   return { ...draft, raw: codes.join(", "), number: "", choices };
 }
 

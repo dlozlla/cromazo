@@ -1,4 +1,5 @@
 import { cardLabel } from "../domain/catalog";
+import { SlotLabel, useSections } from "./SeasonPicker";
 import { TeamBadge } from "./TeamBadge";
 import { useState } from "react";
 import {
@@ -30,6 +31,7 @@ export function Setup({
   const [draft, setDraft] = useState<SetupDraft>({});
   const [reviewRevision, setReviewRevision] = useState(album.revision);
   const { cards } = scope.catalog;
+  const { visible, picker } = useSections(cards, "Colección principal");
   const current = album.quantities;
   const { selected, quantities, updates, invalid, valid, total, spare } =
     setupPreview(cards, current, draft);
@@ -94,7 +96,8 @@ export function Setup({
             {selected.some((c) => current[c.id] > 0) &&
               "Los del candado ya estaban guardados."}
           </p>
-          {groupByTeam(cards).map(([team, squad]) => (
+          {picker}
+          {groupByTeam(visible).map(([team, squad]) => (
             <section className="squad" key={team}>
               <div className="row">
                 <h2 className="team-name">
@@ -124,7 +127,7 @@ export function Setup({
                       aria-pressed={marked}
                       onClick={() => toggle(id)}
                     >
-                      <span>{code}{card.series.startsWith("Autógrafo") && <small>{card.name}</small>}</span>
+                      <span><SlotLabel card={card} /></span>
                       {saved ? (
                         <LockKeyhole size={13} />
                       ) : (

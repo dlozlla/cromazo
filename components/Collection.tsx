@@ -1,3 +1,4 @@
+import { useSections } from "./SeasonPicker";
 import { TeamBadge } from "./TeamBadge";
 import { Backup } from "./Backup";
 import { useState } from "react";
@@ -48,7 +49,8 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
     counts = album.quantities;
   const progress = stats(album.goal, counts);
   const goalIds = new Set(album.goal);
-  const results = browse(cards, counts, { ...query, goal: goalIds });
+  const { visible, picker } = useSections(cards);
+  const results = browse(visible, counts, { ...query, goal: goalIds });
   const groups = ["series", "category"] as const;
   const filtered = groups.some((k) => query[k]) || query.special;
   const teams = matchingTeams(cards, "");
@@ -300,6 +302,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
             </button>
           </div>
         )}
+        {picker}
         <QuantityTabs
           value={query.filter}
           onChange={(filter) => setQuery({ ...query, filter })}

@@ -1,4 +1,5 @@
 import { cardLabel } from "../domain/catalog";
+import { SlotLabel, useSections } from "./SeasonPicker";
 import { TeamBadge } from "./TeamBadge";
 import {
   ArrowLeft,
@@ -46,7 +47,8 @@ export function PackGrid({
 }: Props) {
   const { groups, fresh, repeats, unresolved } = packSummary(entries);
   const last = entries.at(-1);
-  const squads = groupByTeam(cards);
+  const { visible, picker } = useSections(cards, team ? "" : "Colección principal", () => chooseTeam(""));
+  const squads = groupByTeam(visible);
   return (
     <>
       {review && (
@@ -80,7 +82,7 @@ export function PackGrid({
       </div>
       {unresolved > 0 && (
         <p className="pack-warning" role="alert">
-          Hay números por revisar. Vuelve a «Por número» antes de guardar.
+          Hay números por revisar. Vuelve a «{cards.some(c => c.club) ? "Por equipo" : "Por número"}» antes de guardar.
         </p>
       )}
       {review ? (
@@ -129,6 +131,7 @@ export function PackGrid({
             <p className="hint">
               Toca cada número tantas veces como te haya salido.
             </p>
+            {picker}
             <div className="row gap pack-tools">
               <select
                 aria-label="Equipo de los sobres"
@@ -140,7 +143,7 @@ export function PackGrid({
                   chooseTeam(event.target.value);
                 }}
               >
-                <option value="">Todos los equipos</option>
+                <option value="">{cards[0]?.section ? "Todos los grupos" : "Todos los equipos"}</option>
                 {squads.map(([name]) => (
                   <option key={name}>{name}</option>
                 ))}
@@ -185,7 +188,7 @@ export function PackGrid({
                             className={count ? "picked" : ""}
                             onClick={() => add(card)}
                           >
-                            <strong>{card.code}{card.series.startsWith("Autógrafo") && <small>{card.name}</small>}</strong>
+                            <strong><SlotLabel card={card} /></strong>
                             <span aria-hidden>
                               {count ? "×" + count : <Plus size={16} />}
                             </span>

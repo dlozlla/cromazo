@@ -75,6 +75,7 @@ function restorePack({ pack, version }: Snapshot, { catalog }: Scope) {
     number: kept.length === codes.length ? pack.number : "",
     grid: pack.grid === true,
     team,
+    ...(pack.club && catalog.cards.some(c => c.club === pack.club) ? { club: pack.club } : {}),
     choices,
   };
 }

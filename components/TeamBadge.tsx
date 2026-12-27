@@ -1,32 +1,34 @@
-const badges: Readonly<Record<string, readonly [string, string]>> = {
-  "RC Deportivo": ["DEP", "#234b9a"],
-  "Málaga CF": ["MAL", "#287089"],
-  "Racing de Santander": ["RAC", "#066042"],
-  "D. Alavés": ["ALA", "#234b9a"],
-  "Athletic Club": ["ATH", "#ad1b32"],
-  "Atlético de Madrid": ["ATM", "#ad203d"],
-  "FC Barcelona": ["BAR", "#72204f"],
-  "Real Betis": ["BET", "#066042"],
-  "RC Celta": ["CEL", "#287089"],
-  "Elche CF": ["ELC", "#1b623d"],
-  "RCD Espanyol": ["ESP", "#2650a0"],
-  "Getafe CF": ["GET", "#104d9d"],
-  "Girona FC": ["GIR", "#ac213a"],
-  "Levante UD": ["LEV", "#722e66"],
-  "Real Madrid": ["RMA", "#583991"],
-  "RCD Mallorca": ["MLL", "#9d222e"],
-  "CA Osasuna": ["OSA", "#98233d"],
-  "Real Oviedo": ["OVI", "#234094"],
-  "Rayo Vallecano": ["RAY", "#a02835"],
-  "Real Sociedad": ["RSO", "#28599b"],
-  "Sevilla FC": ["SEV", "#a52232"],
-  "Valencia CF": ["VAL", "#89421b"],
-  "Villarreal CF": ["VIL", "#79601b"],
+import { teamCodes } from "../domain/teams";
+
+const colors: Record<string, string> = {
+  "RC Deportivo": "#234b9a",
+  "Málaga CF": "#287089",
+  "Racing de Santander": "#066042",
+  "D. Alavés": "#234b9a",
+  "Athletic Club": "#ad1b32",
+  "Atlético de Madrid": "#ad203d",
+  "FC Barcelona": "#72204f",
+  "Real Betis": "#066042",
+  "RC Celta": "#287089",
+  "Elche CF": "#1b623d",
+  "RCD Espanyol": "#2650a0",
+  "Getafe CF": "#104d9d",
+  "Girona FC": "#ac213a",
+  "Levante UD": "#722e66",
+  "Real Madrid": "#583991",
+  "RCD Mallorca": "#9d222e",
+  "CA Osasuna": "#98233d",
+  "Real Oviedo": "#234094",
+  "Rayo Vallecano": "#a02835",
+  "Real Sociedad": "#28599b",
+  "Sevilla FC": "#a52232",
+  "Valencia CF": "#89421b",
+  "Villarreal CF": "#79601b",
 };
 
 export function TeamBadge({ team }: { team: string }) {
-  if (!Object.hasOwn(badges, team)) return null;
-  const [code, color] = badges[team];
+  if (!Object.hasOwn(colors, team)) return null;
+  const code = teamCodes[team], color = colors[team];
   return (
     <span
       className="team-badge"

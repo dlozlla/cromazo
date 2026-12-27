@@ -1,3 +1,4 @@
+import { ClubPicker, useSections } from "./SeasonPicker";
 import { cardLabel } from "../domain/catalog";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { ArrowLeft, ArrowRight, Megaphone, X } from "lucide-react";
@@ -22,19 +23,24 @@ export function PatioMode({
   nextStep: { label: string; run: () => void };
 }) {
   const [number, setNumber] = useState("");
+  const [club, setClub] = useState<string>();
+  const { visible, picker } = useSections(catalog.cards, "", () => {
+    setPatio({ ...patio, heard: undefined, code: "" });
+  });
+  const pool = club ? visible.filter(c => c.club === club) : visible;
   const input = useRef<HTMLInputElement>(null);
   const counts = album.quantities;
   const goal = new Set(album.goal);
   const { heard, wanted, code } = patio;
-  const options = code && !heard ? lookup(catalog.cards, code) : [];
+  const options = code && !heard ? lookup(pool, code) : [];
   const card = heard && catalog.cards.find((c) => c.id === heard.id);
 
-  function answer(next: Patio) {
+  function answer(next: Patio, focus = true) {
     // iPhone browsers have no vibration support, so the screen carries the news.
     if (next.heard?.verdict === "missing") navigator.vibrate?.(200);
     setPatio(next);
     setNumber("");
-    input.current?.focus();
+    if (focus) input.current?.focus();
   }
   function choose(option: Card) {
     answer(hearCard(patio, option, counts, basket.take));
@@ -49,56 +55,7 @@ export function PatioMode({
     setPatio(emptyPatio);
     nextStep.run();
   }
-  return (
-    <section className="workflow patio" data-verdict={heard?.verdict}>
-      <button
-        className="link"
-        onClick={() => setPatio({ ...patio, open: false })}
-      >
-        <ArrowLeft size={18} />
-        Volver a Cambiar
-      </button>
-      <div className="row">
-        <h1>Modo patio</h1>
-        <Megaphone size={28} />
-      </div>
-      <form
-        className="row gap"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (number.trim())
-            answer(hear(patio, catalog.cards, counts, number, basket.take));
-        }}
-      >
-        <div className="search flex items-center">
-          <input
-            ref={input}
-            autoFocus
-            aria-label="Número que dice tu amigo"
-            inputMode="numeric"
-            enterKeyHint="next"
-            placeholder="Número"
-            autoComplete="off"
-            value={number}
-            onChange={(e) => setNumber(e.target.value)}
-          />
-          <button
-            type="button"
-            className="bis"
-            disabled={!/^\d+$/.test(number)}
-            onClick={() => {
-              setNumber(number + " BIS");
-              input.current?.focus();
-            }}
-          >
-            BIS
-          </button>
-        </div>
-        <button className="primary" disabled={!number.trim()}>
-          Siguiente
-          <ArrowRight size={18} />
-        </button>
-      </form>
+  const verdict = (
       <div className="verdict" role="status">
         {card && heard ? (
           <div key={heard.turn} className="verdict-card">
@@ -128,16 +85,75 @@ export function PatioMode({
         ) : code ? (
           <div className="verdict-card">
             <b>{code}</b>
-            <strong>No existe en esta colección</strong>
+            <strong>{club || picker ? "No está en esta selección" : "No existe en esta colección"}</strong>
           </div>
         ) : (
           <div className="verdict-card">
             <span>
-              Escribe cada número que diga tu amigo. La app te dirá si te falta.
+              {club ? "Toca el número que diga tu amigo." : "Escribe cada número que diga tu amigo. La app te dirá si te falta."}
             </span>
           </div>
         )}
       </div>
+  );
+  return (
+    <section data-club={club} className="workflow patio" data-verdict={heard?.verdict}>
+      <button
+        className="link"
+        onClick={() => setPatio({ ...patio, open: false })}
+      >
+        <ArrowLeft size={18} />
+        Volver a Cambiar
+      </button>
+      <div className={club ? "sr-only" : "row"}>
+        <h1>Modo patio</h1>
+        <Megaphone size={28} />
+      </div>
+      {picker}
+      {club && verdict}
+      <ClubPicker compact cards={catalog.cards} club={club} choose={value => {
+        setClub(value);
+        setNumber("");
+        setPatio({ ...patio, heard: undefined, code: "" });
+      }} tap={card => answer(hearCard(patio, card, counts, basket.take), false)} />
+      <form
+        className="row gap"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (number.trim())
+            answer(hear(patio, pool, counts, number, basket.take));
+        }}
+      >
+        <div className="search flex items-center">
+          <input
+            ref={input}
+            autoFocus={!catalog.cards.some(c => c.club)}
+            aria-label="Número que dice tu amigo"
+            inputMode={picker || club ? "text" : "numeric"}
+            enterKeyHint="next"
+            placeholder="Número"
+            autoComplete="off"
+            value={number}
+            onChange={(e) => setNumber(e.target.value)}
+          />
+          <button
+            type="button"
+            className="bis"
+            disabled={!/^\d+$/.test(number)}
+            onClick={() => {
+              setNumber(number + " BIS");
+              input.current?.focus();
+            }}
+          >
+            BIS
+          </button>
+        </div>
+        <button className="primary" disabled={!number.trim()}>
+          Siguiente
+          <ArrowRight size={18} />
+        </button>
+      </form>
+      {!club && verdict}
       {options.length > 1 && (
         <div className="variants">
           {options.map((option) => (
@@ -158,7 +174,7 @@ export function PatioMode({
                 item && (
                   <button
                     key={id}
-                    aria-label={"Quitar " + item.code + " de la lista"}
+                    aria-label={"Quitar " + item.code + (item.section ? " de " + item.section : "") + " de la lista"}
                     onClick={() =>
                       setPatio({
                         ...patio,

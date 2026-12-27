@@ -31,6 +31,8 @@ _Last updated 2026-12-27_
 
 ## Completed
 
+- PR #2 follow-up on `feature/pack-and-patio` ([D38](DECISIONS.md#team-entry-and-checklist-sections)). Try Liga Este → **Por equipo** with RMA 1 and BAR 1. Repeat in **Modo patio**. Check MegaCracks → **Cuadrícula** with a base card, parallel and autograph. No migration or goal changes.
+
 - [D35](DECISIONS.md#pack-lists-and-patio-handover) adds space-separated pack entry and guides patio users through **Puedo dar** before review. Try both on a phone, including a profile with no spares.
 
 - Prepared the [static export](ARCHITECTURE.md#static-release) with shared deployment headers and a local server. [D34](DECISIONS.md#release-and-season-priorities) records the current-season backlog. D36 and D37 add local alias and icon management and both full 2026–27 checklists.
@@ -68,6 +70,8 @@ _Last updated 2026-12-27_
 - Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. GitHub reported both verify and ci successful on PR #1 at `59f576a`. The required check passed and GitHub reported the PR mergeable after protection was enabled.
 
 ## Validation
+
+- **2026-12-27, D38.** All 83 unit and 43 browser cases passed locally, along with lint, strict types, static export and portable preview. Checked team switching, pending BIS numbers, mixed lists, reload, separate team verdicts and preserving a pack across MegaCracks sections. Inspected Chromium at mobile widths. Physical iPhone and printed reference checks are pending.
 
 - **2026-12-27, friend trial branch.** Lint, types, 81 unit tests, static build and portable preview passed. Inspected the mobile alias dialog and parallel counts. Tightened browser selectors for the profile picker and cancellation inside a dialog. Check the PR for the final browser run. Physical device and publisher checks remain open.
 

@@ -119,6 +119,10 @@ The team chose IndexedDB because the same transaction can guard the last copy, r
 
 **D37 · Confirmed · 2026-12-27 · Product Owner.** Count every entry in both [2026–27 checklists](CATALOG.md#next-collections), including parallels. A base-only goal would hide these missing cards. Keep D25 for the prior edition.
 
+### Team entry and checklist sections
+
+**D38 · Approved · 2026-12-27 · Product Owner feedback.** Liga Este needs team context because numbers restart in each team. Offer team and number buttons in pack order, a persistent team in patio mode and one named or abbreviated team per pasted line. Keep ambiguous choices explicit. Group MegaCracks by checklist section and show names on special slots. Codes are checklist references pending physical verification. Preserve D37 goals, IDs and previously saved albums.
+
 ## Proposed
 
 ### P4 Accounts, if the trial justifies them
