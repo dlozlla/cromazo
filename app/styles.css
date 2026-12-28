@@ -1,4 +1,5 @@
 :root {
+  --catalog-height: 72px;
   --ink: #071546;
   --blue: #073bed;
   --aqua: #19f0e2;
@@ -127,13 +128,81 @@ h2,
   inset: 0;
   opacity: 0;
 }
-.catalog {
-  color: #d3dfff;
-  gap: 7px;
+html {
+  scroll-padding-top: var(--catalog-height);
 }
-.catalog strong {
-  color: white;
+.catalog-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 8px 14px;
+  background: var(--ink);
+  box-shadow: 0 3px 8px #07154618;
+}
+.catalog {
+  background: #e2eaff;
+  border-radius: 14px;
+  color: var(--ink);
+  gap: 10px;
+  padding: 6px 12px;
+  min-height: calc(var(--catalog-height) - 16px);
+}
+.catalog[data-album="laliga-es-2526"] {
+  background: var(--aqua);
+}
+.catalog[data-album="mgk-es-2627"] {
+  background: #ffda69;
+}
+.catalog[data-album="este-es-2627"] {
+  background: #cbbaff;
+}
+.catalog-name {
+  display: grid;
+  gap: 2px;
+  line-height: 1.15;
+}
+.catalog-name small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.catalog-name strong {
+  font-size: clamp(16px, 4.5vw, 19px);
+  letter-spacing: -0.035em;
+}
+.catalog-action {
+  display: flex;
+  align-items: center;
+  gap: 3px;
   margin-left: auto;
+  border-radius: 10px;
+  padding: 8px 9px;
+  color: white;
+  background: var(--ink);
+}
+@media (max-width: 360px), (max-height: 540px) {
+  .catalog > svg {
+    display: none;
+  }
+  .catalog {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+}
+@media (max-height: 540px) {
+  :root {
+    --catalog-height: 52px;
+  }
+  .catalog-bar {
+    padding-block: 4px;
+  }
+  .catalog {
+    min-height: 44px;
+    padding-block: 2px;
+  }
+  .catalog-name strong {
+    font-size: 16px;
+  }
 }
 .demo {
   font-size: 12px;
@@ -640,7 +709,7 @@ nav button:last-child[aria-current] {
   background: var(--ink);
   color: white;
   position: fixed;
-  top: 12px;
+  top: calc(var(--catalog-height) + 6px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -1156,7 +1225,7 @@ nav button {
 }
 .pack-tools {
   position: sticky;
-  top: 0;
+  top: var(--catalog-height);
   background: var(--paper);
   z-index: 1;
   padding: 8px 0;
@@ -1593,7 +1662,7 @@ main:has(.patio[data-verdict="missing"]) :is(.demo, .hint) {
 }
 .patio[data-club] .verdict {
   position: sticky;
-  top: 4px;
+  top: calc(var(--catalog-height) + 4px);
   z-index: 1;
 }
 .patio[data-club] .verdict-card {

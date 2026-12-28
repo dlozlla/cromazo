@@ -1,14 +1,14 @@
 # Project handoff
 
-_Last updated 2026-12-27_
+_Last updated 2026-12-28_
 
-**Phase 8 · Friend trial preparation.** The maintainer reports the first deployment on Vercel works. This branch adds two season albums and local profile management.
+**Phase 8 · Friend trial preparation.** The maintainer reports the first deployment on Vercel works. PR #2 merged at `77728e6`. This branch keeps the current collection visible and adds the [cloud handoff](../HANDOFF.md).
 
 ## Resume here
 
 1. Read [AGENTS.md](../AGENTS.md), this file, [DECISIONS](DECISIONS.md) and [Next work](IMPLEMENTATION_PLAN.md#next-work), which holds the ordered task list with owners.
-2. Use the SHA-256 checkout described in [repository setup](#repository-setup) for GitHub work. The maintainer handles commits and pushes. PR #1 merged at `f0b064c` and main CI passed. Current branch: `feature/pack-and-patio`.
-3. **Next steps** — check the preview on an iPhone, compare [season entries](CATALOG.md#next-collections) against physical cards and review fixture provider terms before wider sharing.
+2. Use the SHA-256 checkout described in [repository setup](#repository-setup) for GitHub work. The maintainer handles commits and pushes. PR #1 merged at `f0b064c` and main CI passed. Current branch: `feature/visible-collection`, based on the merge of PR #2. Keep the new PR open for review.
+3. **Next steps** — verify the active album while scrolling and switching screens in the iPhone preview, compare [season entries](CATALOG.md#next-collections) against physical cards and review fixture provider terms before wider sharing.
 
 **Direction agreed on 2026-12-24.** Backup first, then a release without accounts, then a trial with friends. Accounts and cloud storage follow only if that trial supports them ([D27 and D28](DECISIONS.md#backup-and-early-release)).
 
@@ -30,6 +30,8 @@ _Last updated 2026-12-27_
 - The first push of `feature/local-prototype` reached `dd4bb7c`. PR #1 targets `main`. The workflow uses `actions/checkout@v7` to support the remote's object format. On 2026-12-26 the maintainer authorized [main protection](ARCHITECTURE.md#confirmed-quality-and-repository-requirements). All contributors including admins must use an up-to-date PR with a successful GitHub Actions `ci` check. Zero approvals are required. Force pushes and branch deletion are blocked.
 
 ## Completed
+
+- [D40](DECISIONS.md#visible-collection-and-cloud-continuity) keeps the native collection picker in a sticky bar with the full title, season, color and **Elegir**. The brand row scrolls away. No storage or catalog changes.
 
 - PR #2 on `feature/pack-and-patio` now shares a [MegaCracks dropdown](DECISIONS.md#shared-megacracks-section) across the album, setup, new pack grid, trade and patio. Try **Autógrafos** across screens on an iPhone. The full pack remains in review after changing sections.
 
@@ -72,6 +74,8 @@ _Last updated 2026-12-27_
 - Some assistant sandboxes cannot listen on localhost or launch Chromium. The full suite does run from an unrestricted shell on this Mac, in under a minute with `--workers=3`. GitHub reported both verify and ci successful on PR #1 at `59f576a`. The required check passed and GitHub reported the PR mergeable after protection was enabled.
 
 ## Validation
+
+- **2026-12-28, D40.** On local Node 26.4.0, lint, strict types, 83 unit tests, production build, portable preview and all 45 Playwright cases passed. Inspected mobile Chromium at widths 320, 375 and 390 and the short trade layout. CI uses the Node version from .nvmrc. A physical phone and an actual Codex Cloud checkout are pending.
 
 - **2026-12-27, D39.** Lint, strict types, 83 unit tests, production build, portable preview and all 44 Playwright cases passed locally after wiring the isolated 500-card fixture to the shared selector. Inspected the mobile pack grid. Confirmed 40 autograph slots across views and retention of drafts and trade selections. Physical iPhone checks remain pending.
 

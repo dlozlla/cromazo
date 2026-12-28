@@ -2,6 +2,8 @@
 
 A mobile-first Spanish demo for managing physical football trading cards. It has the [Spanish Adrenalyn XL 2025–26, MegaCracks and Liga Este 2026–27 catalogs](docs/CATALOG.md), local collector profiles, pack entry and two-sided trades. There is no sign-in or paid service. Only the real fixtures need an internet connection.
 
+For a new session or an iPhone cloud task, start with [HANDOFF.md](HANDOFF.md).
+
 ## Run locally
 
 Use Node.js 26.12.0 (see `.nvmrc`) and its bundled npm. With nvm installed, run the following from the project root.
