@@ -40,7 +40,7 @@ Also inject an aborted write and a failed upgrade. Verify recovery without data 
 
 ## Next work
 
-Status on 2026-12-27. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
+Status on 2026-12-28. Done since the first commit are the last-profile memory, real fixtures, options menu, patio mode and gifts. The list below is in order. Tick items here as they finish.
 
 ### Before the release
 
@@ -69,6 +69,8 @@ Status on 2026-12-27. Done since the first commit are the last-profile memory, r
 - [x] [Team entry and checklist sections](DECISIONS.md#team-entry-and-checklist-sections). Try a mixed pack in physical order and verify legibility on a phone.
 
 - [x] [Shared MegaCracks dropdown](DECISIONS.md#shared-megacracks-section) with the same options and selection across views.
+
+- [x] [Visible collection and cloud handoff](DECISIONS.md#visible-collection-and-cloud-continuity). Verify switching with a real phone and a draft before wider sharing.
 
 ### Trial with friends
 

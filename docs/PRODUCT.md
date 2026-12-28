@@ -29,6 +29,8 @@ Follow the [mobile interaction checks](DESIGN.md#interaction-checks).
 
 **MegaCracks.** Album, setup, pack grid, trade and patio share one section selector. Start on **Todas las secciones**. A fresh pack opens in grid mode. Number lists and reviews span all sections. Show all sections again when handing off to **Puedo dar** so spares remain visible. Switch between main cards, Power parallels, BIS updates, special editions, autographs and indexes without losing selections. All six groups contribute to the same album.
 
+**Active album.** The current title and season or sample label stay visible while scrolling. Tap anywhere on the collection bar to switch. Keep the current screen and isolate inventory, drafts and undo by profile and album.
+
 ## Counting rules
 
 Quantity is the source of truth. For each nonnegative integer quantity, zero means missing, one means owned once and higher values allow trading all but one copy. Show the difference between these statistics.

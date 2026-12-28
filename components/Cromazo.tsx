@@ -158,17 +158,19 @@ export function Cromazo({ logo }: { logo: string }) {
           <Profiles profiles={available} active={active} busy={busy || !profiles}
             choose={chooseProfile} save={saveProfile} />
         </div>
-        <label className="catalog">
-          <Layers size={17} />
-          <span>Mis colecciones</span>
-          <strong>
-            {catalog.id === "liga"
-              ? "Muestra · 7"
-              : catalog.sample
-                ? "Liga de prueba"
-                : catalog === laLiga ? "LaLiga 25/26" : catalog.title + " 26/27"}
-          </strong>
-          <ChevronDown size={16} />
+      </header>
+      <div className="catalog-bar">
+        <label className="catalog" data-album={catalog.id}>
+          <Layers size={22} aria-hidden />
+          <span className="catalog-name">
+            <small>
+              Colección {catalog.sample ? "de prueba" : "· " + catalog.edition.replace("-", "/")}
+            </small>
+            <strong>{catalog.id === "liga" ? "Muestra · 7 cromos" : catalog.title}</strong>
+          </span>
+          <span className="catalog-action" aria-hidden>
+            Elegir <ChevronDown size={18} />
+          </span>
           <select
             aria-label="Mis colecciones"
             value={catalog.id}
@@ -184,7 +186,7 @@ export function Cromazo({ logo }: { logo: string }) {
             ))}
           </select>
         </label>
-      </header>
+      </div>
       <main>
         <div className="demo">
           <HardDrive size={14} />

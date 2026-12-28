@@ -127,6 +127,10 @@ The team chose IndexedDB because the same transaction can guard the last copy, r
 
 **D39 · Approved · 2026-12-27 · Product Owner feedback.** Retain a single dropdown across MegaCracks screens. The seven-button trial crowded small screens and the separate grid group menu looked like another section list. Share one selection within the current album session, starting on **Todas las secciones**. Show teams and series as headings in the grids. This refines D38 without changing membership or goals.
 
+### Visible collection and cloud continuity
+
+**D40 · Requested · 2026-12-28 · Product feedback and maintainer.** Make the active collection and switching action easy to find across screens. Use one persistent native selector with a title and edition. Color provides a secondary cue. Let the brand row scroll away to preserve space. Retain the local storage model and the dropdown choice in D39. Document resumption from a clean GitHub checkout in [HANDOFF](../HANDOFF.md). Product authority remains as in D8.
+
 ## Proposed
 
 ### P4 Accounts, if the trial justifies them
