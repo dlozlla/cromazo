@@ -322,6 +322,7 @@ test("marks an album by team, enters extras, revisits, saves and undoes a batch"
   await expect(page.locator(".setup-totals b")).toHaveText(["2", "4", "6"]);
   await check(page, "setup-extras");
   await click(page, "Revisar colección");
+  await expect(page.getByText("¿Cuántos cromos tienes en total?", { exact: false })).toBeVisible();
   await expect(page.locator(".setup-review b")).toHaveText(["0 → 5", "0 → 1"]);
   await click(page, "Mis repes");
   await expect(extra).toHaveValue("4");

@@ -81,7 +81,7 @@ export function apply(
       const updates = Object.entries(cmd.quantities);
       if (!updates.length) throw Error("No hay cambios que guardar.");
       for (const [id, quantity] of updates) {
-        if (quantity < 1) throw Error("Conserva la copia del álbum.");
+        if (quantity < 1) throw Error("Conserva el cromo del álbum.");
         write(id, quantity);
       }
       validate(Object.values(quantities).reduce((sum, q) => sum + q, 0));
@@ -110,7 +110,7 @@ export function apply(
       for (const [id, q] of Object.entries(cmd.give)) {
         validate(q);
         if (!q || q > extras(quantities[id] ?? 0))
-          throw Error("No puedes dar tu última copia.");
+          throw Error("No puedes dar tu último cromo.");
         write(id, quantities[id] - q);
       }
       for (const [id, q] of Object.entries(cmd.take)) {

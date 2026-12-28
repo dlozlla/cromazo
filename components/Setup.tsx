@@ -214,8 +214,8 @@ export function Setup({
       {step === "Resumen" && (
         <>
           <p className="hint">
-            Comprueba las copias de cada cromo. El total incluye la del álbum y
-            las repes.
+            ¿Cuántos cromos tienes en total? Para cada número, cuenta el cromo
+            del álbum y las repes.
           </p>
           {stale && (
             <p role="alert">
