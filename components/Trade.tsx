@@ -323,7 +323,7 @@ export function Trade(
         <p className="hint">
           {filter === "Repes" && incoming > 0 && !outgoing
             ? "Pulsa Doy en las repes que quieras dar a cambio."
-            : "Tu última copia se queda contigo."}
+            : "Tu último cromo se queda contigo."}
         </p>
         <Undo {...props} kind="trade" />
       </div>

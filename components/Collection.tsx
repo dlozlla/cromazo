@@ -121,7 +121,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
               <p>478 iniciales + 92 de Plus. Los 20 estadios son opcionales.</p>
             )}
             <p>
-              {progress.total} {progress.total === 1 ? "copia" : "copias"} en
+              {progress.total} {progress.total === 1 ? "cromo" : "cromos"} en
               total · {progress.duplicateTypes}{" "}
               {progress.duplicateTypes === 1 ? "cromo" : "cromos"} con repes
             </p>
@@ -339,7 +339,7 @@ export function Collection(props: ScreenProps & { startSetup: () => void }) {
                   >
                     <Minus size={19} />
                   </button>
-                  <b aria-label={q + " copias"}>{q}</b>
+                  <b aria-label={q + (q === 1 ? " cromo" : " cromos")}>{q}</b>
                   <button
                     disabled={busy}
                     aria-label={"Añadir " + card.code}

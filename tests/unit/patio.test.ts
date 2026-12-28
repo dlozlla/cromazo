@@ -53,8 +53,8 @@ describe("gifts", () => {
   it("allows one empty side but protects the last copy", () => {
     expect(trade({ [id("310")]: 2 }, {}).quantities[id("310")]).toBe(1);
     expect(trade({}, { [id("88")]: 1 }).quantities[id("88")]).toBe(1);
-    expect(() => trade({ [id("310")]: 3 }, {})).toThrow("última copia");
-    expect(() => trade({ [id("45")]: 1 }, {})).toThrow("última copia");
+    expect(() => trade({ [id("310")]: 3 }, {})).toThrow("último cromo");
+    expect(() => trade({ [id("45")]: 1 }, {})).toThrow("último cromo");
     expect(() => trade({}, {})).toThrow();
   });
 });
